@@ -1,0 +1,39 @@
+# Dependencies and runtime
+node_modules/
+npm-debug.log*
+*.log
+
+# API keys and credentials (.env.example is the tracked template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and tooling
+.idea/
+.vscode/
+.claude/
+*.iml
+
+# Temporary downloads and test output
+.tmp/
+tmp/
+temp/
+.playwright/
+test-results/
+playwright-report/
+
+# Personal practice data (the vocabulary JSON is intentionally tracked)
+*localStorage*
+*practice-history*
+*practice-backup*
+*practice-data*
+weak*.json
+usage*.json
+stats*.json
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

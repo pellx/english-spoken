@@ -1,0 +1,16 @@
+{
+  "name": "english-spoken",
+  "version": "1.0.0",
+  "private": true,
+  "description": "English read-aloud pronunciation practice",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "node-edge-tts": "^1.2.12"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
