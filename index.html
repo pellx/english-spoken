@@ -679,13 +679,16 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
     // ===== Speech (Edge TTS through server.js) =====
     // Edge TTS rate-limits bursts (429 on the handshake): at most two page requests at a time, shared by passages and words.
     const ttsQueue = limiter(2);
+    const TTS_RETRIES = 3;
     async function synthesizeSpeech(text, voice, signal) {
-      try {
-        return await synthesizeOnce(text, voice, signal);
-      } catch (error) {
-        if (signal?.aborted || location.protocol === 'file:') throw error;
-        await delay(1500, signal);
-        return synthesizeOnce(text, voice, signal);
+      // Audio the learner is waiting for: retried automatically (1 s, 2 s, 4 s) before an error is shown.
+      for (let attempt = 0; ; attempt++) {
+        try {
+          return await synthesizeOnce(text, voice, signal);
+        } catch (error) {
+          if (signal?.aborted || location.protocol === 'file:' || attempt >= TTS_RETRIES) throw error;
+          await delay(MOCK ? 20 : 1000 * 2 ** attempt, signal);
+        }
       }
     }
     async function synthesizeOnce(text, voice, signal) {
@@ -1990,17 +1993,24 @@ Return only compact JSON: {"said":"..."}`;
     }
     const targetWords = p => [...new Map(p.tokens.filter(token => token.target).map(token => [token.key, surfaceOf(token)]))];
 
-    // One priority queue, one background worker. Priority 1 (low words of a segment that was just scored) is sent
-    // at once through ttsQueue (<= 2 at a time) and never paused; 2 current passage, 3 weak-word history,
-    // 4 next passage's targets, 5 the rest of the vocabulary go one at a time, ~250 ms apart, paused while the
-    // learner records or a passage's sentence audio is being made; a failure backs off 2 s doubling to 60 s.
+    // One priority queue. Priority 1 (low words of a segment that was just scored) is sent at once through
+    // ttsQueue (<= 2 at a time) and never paused; 2 current passage, 3 weak-word history, 4 next passage's
+    // targets, 5 the rest of the vocabulary run in the background, paused while the learner records or a
+    // passage's sentence audio is being made.
+    // Background concurrency adapts to Edge TTS rate limiting: it starts at 3 at a time, any failure drops it to 1
+    // and pauses the queue (2 s, doubling to 60 s), and every 8 successes in a row add one back, up to 3.
+    // A failed word is always retried; after 5 failures it moves behind everything else (priority 6) instead of blocking.
     class WordAudioQueue {
-      constructor({ run, paused, spacing = 250 }) {
-        Object.assign(this, { run, paused, spacing });
+      constructor({ run, paused, spacing = 150, maxLimit = 3 }) {
+        Object.assign(this, { run, paused, spacing, maxLimit });
         this.items = new Map();
         this.seq = 0;
         this.backoff = 0;
-        this.active = false;
+        this.limit = maxLimit;
+        this.running = 0;
+        this.peak = 0;
+        this.streak = 0;
+        this.timer = null;
         this.fetched = 0;
         this.failures = 0;
       }
@@ -2029,37 +2039,45 @@ Return only compact JSON: {"said":"..."}`;
         for (const item of this.items.values()) if (!best || item.priority < best.priority || (item.priority === best.priority && item.seq < best.seq)) best = item;
         return best;
       }
-      async pump() {
-        if (this.active) return;
-        this.active = true;
-        const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-        try {
-          for (;;) {
-            if (this.paused()) { await sleep(300); continue; }
-            const item = this.next();
-            if (!item) break;
-            this.items.delete(item.id);
-            let fetched;
-            try {
-              fetched = await this.run(item, false);
-              this.backoff = 0;
-            } catch {
-              // Keep the queue: retry this word later (a word failing five times is given up), after a growing pause.
-              this.failures++;
-              item.failures++;
-              if (item.failures < 5 && !this.items.has(item.id)) this.items.set(item.id, item);
-              this.backoff = Math.min(this.backoff ? this.backoff * 2 : 2000, 60000);
-              await sleep(this.backoff);
-              continue;
-            }
-            if (fetched) {
-              this.fetched++;
-              await sleep(this.spacing);
-            }
-          }
-        } finally {
-          this.active = false;
+      wait(ms) {
+        if (this.timer) return;
+        this.timer = setTimeout(() => { this.timer = null; this.pump(); }, ms);
+      }
+      pump() {
+        if (this.timer) return;
+        while (this.running < this.limit) {
+          if (this.paused()) { if (this.items.size) this.wait(300); return; }
+          const item = this.next();
+          if (!item) return;
+          this.items.delete(item.id);
+          this.running++;
+          this.peak = Math.max(this.peak, this.running);
+          this.work(item);
         }
+      }
+      async work(item) {
+        let fetched = false;
+        try {
+          fetched = await this.run(item, false);
+        } catch {
+          this.failures++;
+          item.failures++;
+          this.limit = 1;
+          this.streak = 0;
+          if (!this.items.has(item.id)) this.items.set(item.id, item.failures >= 5 ? { ...item, priority: 6, seq: this.seq++ } : item);
+          this.backoff = Math.min(this.backoff ? this.backoff * 2 : 2000, 60000);
+          this.running--;
+          this.wait(this.backoff);
+          return;
+        }
+        this.backoff = 0;
+        if (fetched) {
+          this.fetched++;
+          if (++this.streak >= 8 && this.limit < this.maxLimit) { this.limit++; this.streak = 0; }
+          await new Promise(resolve => setTimeout(resolve, this.spacing));
+        }
+        this.running--;
+        this.pump();
       }
     }
     let sentenceTts = 0;
@@ -2083,7 +2101,8 @@ Return only compact JSON: {"said":"..."}`;
       if (audioStore.has(job.id) || wordAudio.has(job.id)) return false;
       // Memory only (no IndexedDB): the vocabulary pass would just push useful words out of the 300-entry map.
       if (!audioStore.db && job.priority >= 5) return false;
-      const blob = await ttsQueue(() => synthesizeOnce(job.text, job.voice), false);
+      // Not through ttsQueue: the queue's own adaptive limit governs background requests.
+      const blob = await synthesizeOnce(job.text, job.voice);
       if (!(await audioStore.put(job.id, blob))) {
         const entry = { ready: true, stored: false, promise: Promise.resolve(blob) };
         rememberWord(job.id, entry);
@@ -3029,6 +3048,37 @@ Return only compact JSON: {"said":"..."}`;
       await new Promise(resolve => setTimeout(resolve, 2300));
       check('word queue backs off 2 s after a failure and retries', backoffWhileWaiting && calls === 2 && flaky.fetched === 1 && flaky.backoff === 0 && !flaky.items.size,
         `calls=${calls} backoff=${flaky.backoff}`);
+      // Adaptive concurrency: up to 3 at once, a failure drops to 1, eight successes in a row add one back.
+      let live = 0, liveMax = 0, done = 0;
+      const adaptive = new WordAudioQueue({ run: async () => { live++; liveMax = Math.max(liveMax, live); await new Promise(resolve => setTimeout(resolve, 15)); live--; done++; return true; }, paused: () => false, spacing: 0 });
+      adaptive.add(Array.from({ length: 9 }, (_, i) => queueJob('p' + i)), 2);
+      await new Promise(resolve => setTimeout(resolve, 200));
+      const parallelOk = liveMax === 3 && done === 9;
+      adaptive.limit = 1; adaptive.streak = 0; liveMax = 0;
+      adaptive.add(Array.from({ length: 20 }, (_, i) => queueJob('q' + i)), 2);
+      await new Promise(resolve => setTimeout(resolve, 120));
+      const slowStart = liveMax === 1 && adaptive.limit === 1;
+      await new Promise(resolve => setTimeout(resolve, 500));
+      check('word queue concurrency adapts: 3 at once, 1 after a failure, back up after 8 successes', parallelOk && slowStart && adaptive.limit >= 2 && done === 29 && flaky.limit === 1,
+        `peak ${adaptive.peak}, limit now ${adaptive.limit}, done ${done}, limit after failure ${flaky.limit}`);
+      let stubborn = 0;
+      let hold = true;
+      const never = new WordAudioQueue({ run: async item => { if (item.key === 'bad') { stubborn++; throw new Error('429'); } return true; }, paused: () => hold, spacing: 0 });
+      never.add([queueJob('bad')], 2);
+      never.items.get('bad|v').failures = 4;
+      hold = false;
+      clearTimeout(never.timer);
+      never.timer = null;
+      never.pump();
+      await new Promise(resolve => setTimeout(resolve, 60));
+      check('a word that keeps failing is kept at the back, not dropped', never.items.get('bad|v')?.priority === 6 && stubborn === 1);
+      clearTimeout(never.timer);
+      let attempts = 0;
+      const realTts = Mock.tts;
+      Mock.tts = async () => { attempts++; if (attempts < 3) throw new Error('429'); return new Blob(['x']); };
+      const speechRetried = await synthesizeSpeech('retry', 'v').then(blob => blob.size, () => -1);
+      Mock.tts = realTts;
+      check('foreground speech retries automatically', speechRetried === 1 && attempts === 3, `attempts ${attempts}`);
       // A listener answer in another script is invalid: retried once, then that listener is dropped.
       let tries = 0;
       const retried = await scoreWithRetry(async () => { tries++; return tries === 1 ? '{"said":"ヴィレッジ"}' : '{"said":"villedge"}'; }, validateWordSaid, new AbortController().signal);
