@@ -8,6 +8,7 @@ const PORT = Number(process.env.PORT) || 8768;
 // Passage sentences and single words: ASCII letters, digits, spaces, , ; : ' - and . ? !
 const textPattern = /^[A-Za-z0-9 ,;:'.?!-]+$/;
 const VOICES = new Set([
+  'en-GB-SoniaNeural', 'en-GB-LibbyNeural', 'en-GB-RyanNeural', 'en-GB-ThomasNeural',
   'en-US-AvaNeural', 'en-US-AndrewNeural', 'en-US-EmmaNeural', 'en-US-BrianNeural',
   'en-US-JennyNeural', 'en-US-GuyNeural', 'en-US-AriaNeural', 'en-US-ChristopherNeural',
   'en-US-EricNeural', 'en-US-MichelleNeural', 'en-US-RogerNeural', 'en-US-SteffanNeural'
@@ -85,7 +86,7 @@ const server = http.createServer(async (req, res) => {
           if (attempt) await new Promise(resolve => setTimeout(resolve, 600 * 2 ** (attempt - 1)));
           const chunks = [];
           try {
-            const tts = new EdgeTTS({ voice, lang: 'en-US', rate: '+0%', volume: '+0%', timeout: 15000 });
+            const tts = new EdgeTTS({ voice, lang: voice.startsWith('en-GB') ? 'en-GB' : 'en-US', rate: '+0%', volume: '+0%', timeout: 15000 });
             for await (const chunk of tts.streamAudio(text)) {
               if (Buffer.isBuffer(chunk)) chunks.push(chunk);
             }
@@ -112,6 +113,6 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`Listening at http://127.0.0.1:${PORT}`);
   const loaded = ['DEEPSEEK_API_KEY', 'SCORE_API_KEY'].filter(name => setting(name));
-  console.log(loaded.length ? `Loaded from .env: ${loaded.join(', ')}` : 'No API keys in .env; enter them in the page.');
+  console.log(loaded.length ? `Loaded from .env: ${loaded.join(', ')}` : 'No API keys in .env; add them there before practicing.');
   console.log('Keep this window open while using English Spoken.');
 });

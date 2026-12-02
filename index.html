@@ -141,7 +141,7 @@
     .weak-head { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
     .history p { margin-top: 8px; font-size: .9rem; color: var(--muted); }
     #storage-status { color: var(--error); }
-    .history ol { max-height: 460px; overflow-y: auto; list-style: none; padding: 0 8px 0 0; margin: 8px 0 0; }
+    .history ol { list-style: none; padding: 0 8px 0 0; margin: 8px 0 0; }
     .history ol:empty { display: none; }
     .history li { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; font-size: .9rem; }
     .weak-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -166,7 +166,6 @@
     .wordlist-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: .9rem; color: var(--muted); }
     @media (max-width: 760px) {
       .workspace { grid-template-columns: 1fr; }
-      .history ol { max-height: 300px; }
     }
     @media (max-width: 420px) {
       main { width: calc(100% - 24px); }
@@ -184,8 +183,8 @@
       <div>
         <section class="exercise" aria-label="朗读练习">
           <div class="player">
-            <button class="play" type="button" id="play-a" disabled>▶ 声线 A<kbd>1</kbd></button>
-            <button class="play" type="button" id="play-b" disabled>▶ 声线 B<kbd>2</kbd></button>
+            <button class="play" type="button" id="play-a" disabled>▶ 英音<kbd>1</kbd></button>
+            <button class="play" type="button" id="play-b" disabled>▶ 美音<kbd>2</kbd></button>
             <span class="voice-name" id="voice-name"></span>
             <span class="audio-status" id="audio-status" role="status"></span>
           </div>
@@ -213,7 +212,7 @@
         </section>
 
         <div class="practice-setup">
-          <p id="instructions">先听示范，再按 N 朗读整段，读完再按 N 结束（默认连续静音 3 秒自动停止）；每读完一句就在后台评分。N：录音 / 结束 / 重录；Enter：下一篇；1 / 2：重播声线 A / B；空格：暂停 / 从头播放示范；↑↓ 选词，P 播放，R 跟读。</p>
+          <p id="instructions">先听示范，再按 N 朗读整段，读完再按 N 结束（默认连续静音 3 秒自动停止）；每读完一句就在后台评分。N：录音 / 结束 / 重录；Enter：下一篇；1 / 2：重播英音 / 美音；空格：播放选中的词 / 暂停或从头播放示范；↑↓ 选词，P 播放，R 跟读。</p>
           <p class="mock-banner" id="mock-banner" hidden>自测模式（?mock=1）：出题、语音、评分全部使用本地假数据，不需要密钥和本地服务。</p>
           <form id="settings" class="settings" autocomplete="off">
             <div class="field-row">
@@ -298,13 +297,15 @@
       keys: 'english-spoken-keys-v1', words: 'english-spoken-wordlist-v1'
     };
     const VOICES = {
-      A: [['en-US-AvaNeural', 'Ava'], ['en-US-EmmaNeural', 'Emma'], ['en-US-JennyNeural', 'Jenny'], ['en-US-AriaNeural', 'Aria'], ['en-US-MichelleNeural', 'Michelle']],
+      // One clear standard British voice for A; B rotates American voices.
+      A: [['en-GB-SoniaNeural', 'Sonia']],
       B: [['en-US-AndrewNeural', 'Andrew'], ['en-US-BrianNeural', 'Brian'], ['en-US-GuyNeural', 'Guy'], ['en-US-ChristopherNeural', 'Christopher'],
         ['en-US-EricNeural', 'Eric'], ['en-US-RogerNeural', 'Roger'], ['en-US-SteffanNeural', 'Steffan']]
     };
     // Single-word audio always uses these two voices, whatever the passage rotated to, so a word made once stays cached.
-    const WORD_VOICES = { A: 'en-US-AvaNeural', B: 'en-US-AndrewNeural' };
-    const voiceLabel = id => [...VOICES.A, ...VOICES.B].find(([v]) => v === id)?.[1] ?? 'US';
+    const WORD_VOICES = { A: 'en-GB-SoniaNeural', B: 'en-US-AndrewNeural' };
+    const roleName = role => role === 'A' ? '英' : '美';
+    const voiceLabel = id => [...VOICES.A, ...VOICES.B].find(([v]) => v === id)?.[1] ?? '美';
     const STATE_LABELS = { idle: '未开始', preparing: '准备中', demo: '播放示范', ready: '待录音', recording: '录音中', scoring: '评分中', scored: '已评分' };
     const $ = selector => document.querySelector(selector);
     const el = {
@@ -759,7 +760,7 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       }
     }
 
-    // ===== Voice rotation: A female, B male, each with its own deck =====
+    // ===== Voice rotation: A fixed British (Sonia), B rotates American voices =====
     const voiceDecks = { A: { deck: [], last: '' }, B: { deck: [], last: '' } };
     function loadVoiceDecks() {
       const saved = loadJson(STORE.voices, '无法读取声线轮换记录。');
@@ -1599,7 +1600,7 @@ Return only compact JSON: {"said":"..."}`;
         play.type = 'button';
         play.className = 'sent-play';
         play.textContent = '▶';
-        play.title = '重听这一句（声线 A）';
+        play.title = '重听这一句（英音）';
         play.setAttribute('aria-label', `重听第 ${k + 1} 句`);
         play.addEventListener('click', () => playVoice('A', k));
         const words = document.createElement('span');
@@ -1618,7 +1619,7 @@ Return only compact JSON: {"said":"..."}`;
         line.append(play, words, score);
         return line;
       }));
-      el.voiceName.textContent = `A：${voiceLabel(p.voices.A)} · B：${voiceLabel(p.voices.B)}`;
+      el.voiceName.textContent = `英：${voiceLabel(p.voices.A)} · 美：${voiceLabel(p.voices.B)}`;
       el.total.textContent = '';
       el.wordDetail.textContent = '';
       detailIndex = null;
@@ -1736,8 +1737,8 @@ Return only compact JSON: {"said":"..."}`;
           buttons.append(button);
           return button;
         };
-        makeButton('▶ A', () => playWord(entry.key, entry.word, 'A'), '播放（声线 A），快捷键 P');
-        makeButton('▶ B', () => playWord(entry.key, entry.word, 'B'), '播放（声线 B）');
+        makeButton('▶ 英', () => playWord(entry.key, entry.word, 'A'), '播放英音，快捷键 P');
+        makeButton('▶ 美', () => playWord(entry.key, entry.word, 'B'), '播放美音');
         const recording = wordRec?.key === entry.key;
         const scoring = passage.wordScoring.has(entry.key);
         const rec = makeButton(recording ? '■ 结束' : scoring ? '评分中…' : '● 跟读',
@@ -1828,7 +1829,7 @@ Return only compact JSON: {"said":"..."}`;
         player.src = url;
         player.playbackRate = el.slow.checked ? 0.75 : 1;
         player.play().catch(error => {
-          if (playDone === finish && error.name !== 'AbortError') el.audioStatus.textContent = '浏览器没有允许播放，请按空格或点击“声线 A”。';
+          if (playDone === finish && error.name !== 'AbortError') el.audioStatus.textContent = '浏览器没有允许播放，请按空格或点击“英音”。';
           finish();
         });
       });
@@ -1861,7 +1862,7 @@ Return only compact JSON: {"said":"..."}`;
             break;
           }
         }
-        el.audioStatus.textContent = `正在朗读（声线 ${role}）…`;
+        el.audioStatus.textContent = `正在朗读（${roleName(role)}音）…`;
         markPlaying(k);
         await playUrl(url);
         if (token !== playToken) return;
@@ -2150,7 +2151,8 @@ Return only compact JSON: {"said":"..."}`;
     }
     const wordQueue = new WordAudioQueue({
       run: cacheWord,
-      paused: () => state === 'recording' || Boolean(wordRec) || sentenceTts > 0
+      // No background TTS until a passage exists: the first passage's demo audio must not queue behind hundreds of word requests.
+      paused: () => !passage || state === 'recording' || Boolean(wordRec) || sentenceTts > 0
     });
     const backgroundAudio = !LIVE_TEST && /^https?:$/.test(location.protocol) || MOCK;
     function queueWords(words, priority) {
@@ -2175,7 +2177,7 @@ Return only compact JSON: {"said":"..."}`;
         clearWordLoading();
         if (wordUrl) URL.revokeObjectURL(wordUrl);
         wordUrl = URL.createObjectURL(blob);
-        el.audioStatus.textContent = `正在朗读 ${text}（声线 ${role}）…`;
+        el.audioStatus.textContent = `正在朗读 ${text}（${roleName(role)}音）…`;
         await playUrl(wordUrl);
         if (token === playToken) el.audioStatus.textContent = '';
       } catch (error) {
@@ -2664,7 +2666,11 @@ Return only compact JSON: {"said":"..."}`;
       }
       const run = action => { event.preventDefault(); if (!event.repeat) action(); };
       if (el.settings.contains(event.target) && [' ', 'Spacebar', 'Enter'].includes(key)) return;
-      if (key === ' ' || key === 'Spacebar') run(toggleDemoPlayback);
+      if (key === ' ' || key === 'Spacebar') run(() => {
+        const entry = selectedCorrection();
+        if (entry) playWord(entry.key, entry.word, 'A', el.correctionList.querySelector('li.selected .word-play'));
+        else toggleDemoPlayback();
+      });
       else if (key === 'Enter') run(nextPassage);
       else if (key === '1') run(() => playVoice('A'));
       else if (key === '2') run(() => playVoice('B'));
@@ -3162,7 +3168,8 @@ Return only compact JSON: {"said":"..."}`;
         check('passage rendered', p.sentences.length >= 3 && targets.length === config.targetCount &&
           el.passage.querySelectorAll('.w.target').length === config.targetCount && el.passage.querySelector('.w.target').title.includes('：'),
           p.sentences.map(sentence => sentence.text).join(' | '));
-        check('voices A female / B male', VOICES.A.some(([id]) => id === p.voices.A) && VOICES.B.some(([id]) => id === p.voices.B), `${p.voices.A} ${p.voices.B}`);
+        check('voices 英 (en-GB) / 美 (en-US)', VOICES.A.some(([id]) => id === p.voices.A) && VOICES.B.some(([id]) => id === p.voices.B) &&
+          p.voices.A.startsWith('en-GB-') && p.voices.B.startsWith('en-US-'), `${p.voices.A} ${p.voices.B}`);
         check('refDur measured', p.refDur.every(value => value > 0.2 && value < 5), p.refDur.map(value => value.toFixed(2)).join(','));
         check('demo auto-plays voice A', state === 'demo');
         await waitFor(() => state === 'ready', 15000, 'demo end');
