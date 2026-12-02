@@ -136,13 +136,18 @@
     .stat-detail { font-size: .75rem; }
     .cache-info { grid-column: 1 / -1; }
     .cache-info:empty { display: none; }
-    .cw-diag { font-size: .85rem; color: var(--ink); }
+    .cw-diag { margin-top: 2px; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+    .cw-diag .diag-part { font-weight: 700; color: var(--error); }
     .weak-head { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
     .history p { margin-top: 8px; font-size: .9rem; color: var(--muted); }
     #storage-status { color: var(--error); }
     .history ol { max-height: 460px; overflow-y: auto; list-style: none; padding: 0 8px 0 0; margin: 8px 0 0; }
     .history ol:empty { display: none; }
     .history li { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; font-size: .9rem; }
+    .weak-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .weak-line .lib-word { margin-inline-end: 0; }
+    .weak-note { margin-top: 4px; color: var(--ink); }
+    .history li .cw-diag { margin-top: 3px; }
     .word-play:active { transform: scale(.93); }
     .word-play[aria-busy=true] { background: #e1f5f1; border-color: var(--teal); }
     .word-play-icon { display: inline-block; }
@@ -619,10 +624,29 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       }
       return null;
     }
-    function diagText(diag) {
-      if (!diag) return '';
+    function diagParts(diag) {
+      if (!diag) return [];
       const ipa = diag.ipa.trim().replace(/^[/[]+|[/\]]+$/g, '');
-      return [ipa ? `/${ipa}/` : '', diag.part, diag.issue].filter(Boolean).join(' · ');
+      return [{ text: ipa ? `/${ipa}/` : '' }, { text: diag.part, part: true }, { text: diag.issue }].filter(piece => piece.text);
+    }
+    function diagText(diag) {
+      return diagParts(diag).map(piece => piece.text).join(' · ');
+    }
+    // The specific sound (part) is what to fix, so it alone is emphasized; the IPA and the explanation stay quiet.
+    function diagFragment(diag) {
+      const frag = document.createDocumentFragment();
+      diagParts(diag).forEach((piece, index) => {
+        if (index) frag.append(' · ');
+        if (piece.part) {
+          const mark = document.createElement('span');
+          mark.className = 'diag-part';
+          mark.textContent = piece.text;
+          frag.append(mark);
+        } else {
+          frag.append(piece.text);
+        }
+      });
+      return frag;
     }
     // Words of a scored segment (or a retake) worth explaining: score 80 or below and actually said.
     function diagnosisItems(entries) {
@@ -895,13 +919,32 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
         word.lang = 'en';
         word.textContent = item.word;
         const score = scoreTag(item.score);
-        li.append(play, ' ', word, score);
-        if (item.issue) li.append(` ${item.issue}`);
-        if (item.zh) {
-          const meaning = document.createElement('span');
-          meaning.className = 'meaning';
-          meaning.textContent = `（${item.zh}）`;
-          li.append(meaning);
+        const head = document.createElement('div');
+        head.className = 'weak-line';
+        head.append(play, word, score);
+        li.append(head);
+        if (item.note) {
+          const note = document.createElement('div');
+          note.className = 'weak-note';
+          note.textContent = item.note;
+          li.append(note);
+        }
+        // The diagnosis gets the same line as the correction list: only the specific sound is emphasized.
+        if (item.diag) {
+          const reason = document.createElement('div');
+          reason.className = 'cw-diag';
+          reason.append(diagFragment(item.diag));
+          li.append(reason);
+        } else {
+          const note = (item.note || '').trim();
+          const issue = (item.issue || '').trim();
+          const rest = note && issue.startsWith(note) ? issue.slice(note.length).replace(/^ · /, '') : issue;
+          if (rest) {
+            const reason = document.createElement('div');
+            reason.className = 'cw-diag';
+            reason.textContent = rest;
+            li.append(reason);
+          }
         }
         const time = document.createElement('time');
         const date = new Date(item.time);
@@ -1671,7 +1714,7 @@ Return only compact JSON: {"said":"..."}`;
         if (diag) {
           const reason = document.createElement('div');
           reason.className = 'cw-diag';
-          reason.textContent = diagText(diag);
+          reason.append(diagFragment(diag));
           info.append(reason);
         }
         const meta = document.createElement('div');
@@ -1679,10 +1722,8 @@ Return only compact JSON: {"said":"..."}`;
         const parts = [];
         const issue = retake ? retake.issue : entry.issue;
         if (issue && !diag) parts.push(issue);
-        const meaning = meaningFor(entry.key);
-        if (meaning) parts.push(meaning);
         meta.textContent = parts.join(' · ');
-        info.append(meta);
+        if (parts.length) info.append(meta);
         const buttons = document.createElement('div');
         buttons.className = 'cw-buttons';
         const makeButton = (label, handler, title) => {
@@ -1737,12 +1778,8 @@ Return only compact JSON: {"said":"..."}`;
       if (word?.score != null) parts.push(`${word.score} 分`);
       else if (word) parts.push(word.state === 'pending' ? '评分中' : '评分失败');
       if (word) parts.push(misreadNote(token, word.heard));
-      if (word?.diag) parts.push(diagText(word.diag));
-      else if (word?.issue) parts.push(word.issue);
       const retake = passage.retakes.get(token.key);
-      if (retake && word?.score != null) parts.push(`跟读 ${retake.score} 分${retake.diag ? '：' + diagText(retake.diag) : ''}`);
-      const meaning = meaningFor(token.target ?? token.key);
-      if (meaning) parts.push(meaning);
+      if (retake && word?.score != null) parts.push(`跟读 ${retake.score} 分`);
       el.wordDetail.textContent = parts.filter(Boolean).join(' · ');
     }
     el.passage.addEventListener('click', event => {
@@ -1751,6 +1788,7 @@ Return only compact JSON: {"said":"..."}`;
       const token = passage.tokens[span.dataset.i];
       detailIndex = token.i;
       renderWordDetail();
+      if (currentCorrections().some(entry => entry.key === token.key)) selectCorrection(token.key);
       if (token.scorable) playWord(token.key, surfaceOf(token), 'A', span);
     });
 
