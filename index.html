@@ -98,12 +98,12 @@
     .sent-play { flex: none; padding: 0 .4em; font-size: .7rem; line-height: 1.6; color: var(--muted); background: #eff6f7; border-radius: 5px; }
     .sent-words { flex: 1; }
     .sent-score { flex: none; min-width: 2.4em; text-align: right; font: 700 .9rem/1.6 'Microsoft YaHei', system-ui, sans-serif; }
-    .w { border-radius: 4px; padding: 0 1px; cursor: default; }
-    .w.target { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--teal); cursor: help; }
+    .w { border-radius: 4px; padding: 0 1px; cursor: pointer; }
+    .w.target { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--teal); }
     .w.good, .tag.good { background: var(--good-bg); color: var(--good); }
     .w.mid, .tag.mid { background: var(--mid-bg); color: var(--mid); }
     .w.bad, .tag.bad { background: var(--bad-bg); color: var(--error); }
-    .w.scored { cursor: pointer; }
+    .w[aria-busy=true] { outline: 1px solid var(--teal); }
     .w.pending { color: #8aa3ab; }
     .w.failed { color: #8aa3ab; text-decoration: line-through dotted; }
     .w.missed { background: #eee; color: #595959; text-decoration: line-through; }
@@ -188,13 +188,13 @@
             </div>
             <section class="corrections" id="corrections" hidden aria-labelledby="corrections-title">
               <h2 id="corrections-title">需要纠正的词</h2>
-              <p class="hint">↑↓ 选词，P 播放，R 跟读（检测到停顿自动结束，空格提前结束）。</p>
+              <p class="hint">↑↓ 选词，P 播放，R 跟读（检测到停顿自动结束，按 N 提前结束）。</p>
               <ol id="correction-list"></ol>
             </section>
             <div class="passage" id="passage" lang="en"></div>
             <p class="word-detail" id="word-detail" role="status"></p>
             <div class="actions">
-              <button class="primary" type="button" id="record" disabled>开始录音<kbd>空格</kbd></button>
+              <button class="primary" type="button" id="record" disabled>开始录音<kbd>N</kbd></button>
               <button class="next" type="button" id="next" disabled>下一篇<kbd>Enter</kbd></button>
               <span class="meter" aria-hidden="true"><span id="meter-fill"></span></span>
               <label class="check-label slow"><input type="checkbox" id="slow"> 慢速示范</label>
@@ -205,7 +205,7 @@
         </section>
 
         <div class="practice-setup">
-          <p id="instructions">先听示范，再按空格朗读整段，读完再按空格结束（默认读完自动停止）；每读完一句就在后台评分。空格：录音 / 结束 / 重录；Enter：下一篇；1 / 2：重播声线 A / B；N：暂停 / 从头播放示范；↑↓ 选词，P 播放，R 跟读。</p>
+          <p id="instructions">先听示范，再按 N 朗读整段，读完再按 N 结束（默认连续静音 3 秒自动停止）；每读完一句就在后台评分。N：录音 / 结束 / 重录；Enter：下一篇；1 / 2：重播声线 A / B；空格：暂停 / 从头播放示范；↑↓ 选词，P 播放，R 跟读。</p>
           <p class="mock-banner" id="mock-banner" hidden>自测模式（?mock=1）：出题、语音、评分全部使用本地假数据，不需要密钥和本地服务。</p>
           <form id="settings" class="settings" autocomplete="off">
             <div class="field-row">
@@ -216,8 +216,14 @@
                   <div class="field-row">
                     <label for="target-count">每篇目标词数</label>
                     <input id="target-count" type="number" min="3" max="10" step="1" value="10">
-                    <label class="check-label"><input type="checkbox" id="auto-stop" checked> 读完自动停止</label>
+                    <label class="check-label"><input type="checkbox" id="auto-stop" checked> 静音 3 秒自动停止</label>
                     <label class="check-label"><input type="checkbox" id="auto-demo" checked> 生成后自动播放示范</label>
+                    <label for="score-tolerance">朗读评分宽松度</label>
+                    <select id="score-tolerance">
+                      <option value="strict">严格</option>
+                      <option value="standard" selected>标准</option>
+                      <option value="lenient">宽松</option>
+                    </select>
                   </div>
                   <div class="wordlist-tools">
                     <span id="wordlist-info"></span>
@@ -273,6 +279,8 @@
     const MAX_ATTEMPTS = 50;
     const DEFAULT_TARGET_COUNT = 10;
     const RATE = 16000;
+    const SCORE_TOLERANCE = { strict: -10, standard: 0, lenient: 10 };
+    const SILENCE_STOP_FRAMES = 150;
     const FRAME = RATE / 50; // 20 ms
     const MAX_RECORD_SECONDS = 180;
     const STORE = {
@@ -290,7 +298,7 @@
     const $ = selector => document.querySelector(selector);
     const el = {
       settings: $('#settings'), start: $('#start'), saveSettings: $('#save-settings'), instructions: $('#instructions'),
-      targetCount: $('#target-count'), autoStop: $('#auto-stop'), autoDemo: $('#auto-demo'),
+      targetCount: $('#target-count'), autoStop: $('#auto-stop'), autoDemo: $('#auto-demo'), scoreTolerance: $('#score-tolerance'),
       settingsStatus: $('#settings-status'), wordlistInfo: $('#wordlist-info'),
       wordlistImport: $('#wordlist-import'), wordlistReset: $('#wordlist-reset'), wordlistFile: $('#wordlist-file'),
       playA: $('#play-a'), playB: $('#play-b'), voiceName: $('#voice-name'), audioStatus: $('#audio-status'),
@@ -681,7 +689,7 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
     }
 
     // ===== App state =====
-    let config = { deepseekModel: DEFAULT_DEEPSEEK_MODEL, baseUrl: DEFAULT_SCORER.baseUrl, model: DEFAULT_SCORER.model, model2: DEFAULT_SCORER.model2, targetCount: maxTargetCount, autoStop: true, autoDemo: true };
+    let config = { deepseekModel: DEFAULT_DEEPSEEK_MODEL, baseUrl: DEFAULT_SCORER.baseUrl, model: DEFAULT_SCORER.model, model2: DEFAULT_SCORER.model2, targetCount: maxTargetCount, autoStop: true, autoDemo: true, scoreTolerance: 'standard' };
     const keys = { deepseek: '', score: '' };
     let started = false;
     let state = 'idle';
@@ -858,18 +866,15 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
         ? Math.round(sentences.reduce((sum, score, k) => sum + score * counts[k], 0) / weight) : null;
       return { words, sentences, total, settled };
     }
-    // All red words; pad with the lowest yellow words up to five; one entry per key at its lowest score.
+    // All red and yellow words, one entry per key at its lowest score.
     function weakWords(entries) {
       const byKey = new Map();
       for (const entry of entries) {
-        if (entry.score == null) continue;
+        if (entry.score == null || colorOf(entry.score) === 'good') continue;
         const previous = byKey.get(entry.key);
         if (!previous || entry.score < previous.score) byKey.set(entry.key, entry);
       }
-      const sorted = [...byKey.values()].sort((a, b) => a.score - b.score);
-      const red = sorted.filter(entry => colorOf(entry.score) === 'bad');
-      const yellow = sorted.filter(entry => colorOf(entry.score) === 'mid');
-      return [...red, ...yellow.slice(0, Math.max(0, 5 - red.length))];
+      return [...byKey.values()].sort((a, b) => a.score - b.score);
     }
     function isMissedWord(word) {
       return word.state === 'missed' || word.heard?.trim() === '';
@@ -940,7 +945,7 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
     }
     const CORRECT_SCORE = 93;
     // saids: what each listener that covered this word heard. Both hear it wrong: red. One of two: yellow.
-    function scoreFromSaid(key, saids) {
+    function scoreFromSaid(key, saids, tolerance = 'standard') {
       const count = saids.length;
       if (saids.every(said => !said.trim())) return { score: 0, heard: '', issue: '' };
       const distances = saids.map(said => said.trim() ? saidDistance(said, key) : 1);
@@ -949,9 +954,10 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       const distance = Math.min(...wrong);
       const heard = saids[distances.findIndex(value => value > 0)];
       const clamp = (value, low, high) => Math.max(low, Math.min(high, Math.round(value)));
-      if (count === 1) return { score: clamp(70 - 35 * distance, 30, 75), heard, issue: '' };
-      if (wrong.length === count) return { score: clamp(48 - 30 * distance, 10, 50), heard, issue: '' };
-      return { score: clamp(76 - 22 * distance, 55, 78), heard, issue: '发音不够准确' };
+      const adjust = (value, low, high) => clamp(value + SCORE_TOLERANCE[tolerance], low === 10 ? 1 : low, high);
+      if (count === 1) return { score: adjust(70 - 35 * distance, 30, 75), heard, issue: '' };
+      if (wrong.length === count) return { score: adjust(48 - 30 * distance, 10, 50), heard, issue: '' };
+      return { score: adjust(76 - 22 * distance, 55, 78), heard, issue: '发音不够准确' };
     }
     function validateSegmentSaid(data, tokens) {
       if (!isPlainObject(data)) return null;
@@ -982,7 +988,7 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       const scores = new Map();
       for (const token of p.tokens.slice(primary.first, primary.last + 1)) {
         if (!token.scorable) continue;
-        scores.set(token.i, scoreFromSaid(token.key, results.filter(result => result.said.has(token.i)).map(result => result.said.get(token.i))));
+        scores.set(token.i, scoreFromSaid(token.key, results.filter(result => result.said.has(token.i)).map(result => result.said.get(token.i)), job.scoreTolerance));
       }
       return { heard: [...primary.said.values()].join(' '), first: primary.first, last: primary.last, fluency: paceFluency(p, job), scores };
     }
@@ -1190,11 +1196,11 @@ Return only compact JSON: {"said":"..."}`;
         () => callScorer(SEGMENT_SYSTEM, userText, job.wav, signal, model), data => validateSegmentSaid(data, p.tokens), signal), signal);
       return combineSegment(p, job, results);
     }
-    async function scoreWord(word, wav, signal) {
+    async function scoreWord(word, wav, signal, tolerance = config.scoreTolerance) {
       if (MOCK) return scoreWithRetry(() => Mock.scoreWord(word, signal), validateWordScore, signal);
       const results = await askListeners(model => scoreWithRetry(
         () => callScorer(WORD_SYSTEM, wordUserText(word), wav, signal, model), validateWordSaid, signal), signal);
-      return scoreFromSaid(lexicalKey(word).toLowerCase(), results.map(result => result.said));
+      return scoreFromSaid(lexicalKey(word).toLowerCase(), results.map(result => result.said), tolerance);
     }
 
     // ===== Audio capture: mic -> AudioWorklet (ScriptProcessor fallback) -> 16 kHz =====
@@ -1238,9 +1244,9 @@ Return only compact JSON: {"said":"..."}`;
     function micErrorMessage(error) {
       switch (error?.name) {
         case 'NotAllowedError': case 'SecurityError':
-          return '麦克风权限被拒绝。请点地址栏左侧的网站设置，允许使用麦克风，然后再按空格。';
+          return '麦克风权限被拒绝。请点地址栏左侧的网站设置，允许使用麦克风，然后再按 N。';
         case 'NotFoundError': case 'OverconstrainedError':
-          return '没有找到可用的麦克风，请连接麦克风后再按空格。';
+          return '没有找到可用的麦克风，请连接麦克风后再按 N。';
         case 'NotReadableError': case 'AbortError':
           return '麦克风被其他程序占用或无法打开，请关闭占用麦克风的程序后再试。';
         default:
@@ -1315,7 +1321,7 @@ Return only compact JSON: {"said":"..."}`;
       capture.close();
       if (state === 'recording') stopRecording();
       if (wordRec) stopWordRecording(true);
-      setStatus('麦克风已断开，请检查设备后按空格重试。', true);
+      setStatus('麦克风已断开，请检查设备后按 N 重试。', true);
     }
 
     // ===== Voice activity and live sentence cutting =====
@@ -1358,6 +1364,7 @@ Return only compact JSON: {"said":"..."}`;
         this.segStart = 0;
         this.voiced = 0;
         this.silence = 0;
+        this.quiet = 0;
         this.silenceStart = 0;
         this.autoStopped = false;
       }
@@ -1371,7 +1378,12 @@ Return only compact JSON: {"said":"..."}`;
       }
       step(at) {
         const kind = this.detector.frame(frameRms(this.buffer.data, at, FRAME));
-        if (kind === 'voice') { this.voiced++; this.silence = 0; return; }
+        if (kind === 'voice') { this.voiced++; this.silence = 0; this.quiet = 0; return; }
+        this.quiet++;
+        if (this.autoStop && this.quiet >= SILENCE_STOP_FRAMES && !this.autoStopped) {
+          this.autoStopped = true;
+          this.onAutoStop();
+        }
         if (kind === 'hang') return;
         if (this.silence === 0) this.silenceStart = at;
         this.silence++;
@@ -1385,9 +1397,6 @@ Return only compact JSON: {"said":"..."}`;
             this.k++;
             this.onCut(segment);
           }
-        } else if (this.autoStop && !this.autoStopped && silenceMs >= 1500 && voicedSeconds >= 0.55 * ref) {
-          this.autoStopped = true;
-          this.onAutoStop();
         }
       }
       take(end, firstSentence, lastSentence) {
@@ -1599,7 +1608,8 @@ Return only compact JSON: {"said":"..."}`;
       if (!span || !passage) return;
       const token = passage.tokens[span.dataset.i];
       const word = attempt?.stopped ? attempt.merged?.words[token.i] : null;
-      const parts = [surfaceOf(token)];
+      const text = surfaceOf(token);
+      const parts = [text];
       if (word?.score != null) parts.push(`${word.score} 分`);
       else if (word) parts.push(word.state === 'pending' ? '评分中' : '评分失败');
       if (word) parts.push(misreadNote(token, word.heard));
@@ -1607,6 +1617,7 @@ Return only compact JSON: {"said":"..."}`;
       const meaning = meaningFor(token.target ?? token.key);
       if (meaning) parts.push(meaning);
       el.wordDetail.textContent = parts.filter(Boolean).join(' · ');
+      if (token.scorable) playWord(token.key, text, 'A', span);
     });
 
     // ===== Playback =====
@@ -1645,7 +1656,7 @@ Return only compact JSON: {"said":"..."}`;
         player.src = url;
         player.playbackRate = el.slow.checked ? 0.75 : 1;
         player.play().catch(error => {
-          if (playDone === finish && error.name !== 'AbortError') el.audioStatus.textContent = '浏览器没有允许播放，请按 N 或点击“声线 A”。';
+          if (playDone === finish && error.name !== 'AbortError') el.audioStatus.textContent = '浏览器没有允许播放，请按空格或点击“声线 A”。';
           finish();
         });
       });
@@ -1685,14 +1696,14 @@ Return only compact JSON: {"said":"..."}`;
       }
       voicePlaying = false;
       markPlaying(-1);
-      if (!failed) el.audioStatus.textContent = state === 'demo' || state === 'ready' ? '朗读结束，按空格开始录音。' : '朗读结束。';
+      if (!failed) el.audioStatus.textContent = state === 'demo' || state === 'ready' ? '朗读结束，按 N 开始录音。' : '朗读结束。';
       if (state === 'demo') setState('ready');
     }
     function toggleDemoPlayback() {
       if (!voicePlaying) return playVoice(lastVoice);
       stopPlayback();
       if (state === 'demo') setState('ready');
-      el.audioStatus.textContent = '示范已暂停，按 N 从头播放。';
+      el.audioStatus.textContent = '示范已暂停，按空格从头播放。';
     }
     // Word audio: cached per key + voice, generated ahead of time from segment results.
     const wordAudio = new Map();
@@ -1714,6 +1725,7 @@ Return only compact JSON: {"said":"..."}`;
     async function playWord(key, text, role, button) {
       if (state === 'recording' || wordRec) return;
       stopPlayback();
+      if (state === 'demo') setState('ready');
       const token = playToken;
       try {
         const audio = wordSpeech(key, text, wordVoice(role));
@@ -1886,7 +1898,7 @@ Return only compact JSON: {"said":"..."}`;
         if (level < 0) { el.meter.style.width = '0'; return; }
         el.meter.style.width = `${Math.min(100, Math.sqrt(level / 0.25) * 100)}%`;
         if (state === 'recording' && attempt) {
-          setStatus(`录音中 · 第 ${Math.min(attempt.tracker.k + 1, passage.sentences.length)} / ${passage.sentences.length} 句 · 已送评 ${attempt.segments.length} 段。按空格结束。`);
+          setStatus(`录音中 · 第 ${Math.min(attempt.tracker.k + 1, passage.sentences.length)} / ${passage.sentences.length} 句 · 已送评 ${attempt.segments.length} 段。按 N 结束。`);
         }
         meterFrame = requestAnimationFrame(tick);
       };
@@ -1910,7 +1922,7 @@ Return only compact JSON: {"said":"..."}`;
       attempt?.controller.abort();
       const a = {
         id: ++attemptSeq, first: p.attemptsCounted === 0, controller: new AbortController(), segments: [],
-        stopped: false, finalized: false, merged: null, source, autoStopped: false, startedAt: performance.now()
+        stopped: false, finalized: false, merged: null, source, scoreTolerance: config.scoreTolerance, autoStopped: false, startedAt: performance.now()
       };
       a.signal = AbortSignal.any([passageCtl.signal, a.controller.signal]);
       a.tracker = new SentenceTracker({
@@ -1946,7 +1958,7 @@ Return only compact JSON: {"said":"..."}`;
       if (!a.segments.length) {
         attempt = null;
         setState('ready');
-        setStatus('没有检测到声音。请检查麦克风或靠近一些，然后按空格重录。', true);
+        setStatus('没有检测到声音。请检查麦克风或靠近一些，然后按 N 重录。', true);
         renderScores();
         renderSegments();
         renderCorrections();
@@ -1959,6 +1971,7 @@ Return only compact JSON: {"said":"..."}`;
     }
     function submitSegment(p, a, segment) {
       const job = {
+        scoreTolerance: a.scoreTolerance,
         id: a.segments.length, ...segment, ...expectedRange(p, segment.firstSentence, segment.lastSentence),
         wav: encodeWav(a.tracker.buffer.slice(segment.start, segment.end)), status: 'pending', result: null, error: '',
         submittedAt: performance.now(), duringRecording: !a.stopped
@@ -2025,10 +2038,11 @@ Return only compact JSON: {"said":"..."}`;
         return;
       }
       if (p !== passage || wordRec || state === 'recording') return;
-      const rec = { key, text, p, buffer: new SampleBuffer(RATE * 5), detector: new VoiceDetector(), next: 0, voiced: 0, silence: 0, frames: 0 };
+      const rec = { key, text, p, buffer: new SampleBuffer(RATE * 5), detector: new VoiceDetector(), next: 0, voiced: 0, silence: 0, frames: 0,
+        scoreTolerance: config.scoreTolerance };
       wordRec = rec;
       capture.start(samples => feedWord(rec, samples));
-      setStatus(`跟读 ${text}：读完停顿一下会自动结束，或按空格结束。`);
+      setStatus(`跟读 ${text}：读完停顿一下会自动结束，或按 N 结束。`);
       renderCorrections();
       renderControls();
       meterLoop();
@@ -2041,7 +2055,7 @@ Return only compact JSON: {"said":"..."}`;
         rec.next += FRAME;
         rec.frames++;
         if (kind === 'voice') { rec.voiced++; rec.silence = 0; } else if (kind !== 'hang') rec.silence++;
-        if ((rec.voiced >= 3 && rec.silence >= 35) || rec.frames >= 200) { stopWordRecording(); return; }
+        if ((rec.voiced >= 3 && rec.silence >= 35) || rec.silence >= SILENCE_STOP_FRAMES || rec.frames >= 200) { stopWordRecording(); return; }
       }
     }
     async function stopWordRecording(cancel = false) {
@@ -2061,7 +2075,7 @@ Return only compact JSON: {"said":"..."}`;
       setStatus(`正在给 ${rec.text} 评分…`);
       renderCorrections();
       try {
-        const result = await scoreWord(rec.text, encodeWav(rec.buffer.slice(0, rec.buffer.length)), passageCtl.signal);
+        const result = await scoreWord(rec.text, encodeWav(rec.buffer.slice(0, rec.buffer.length)), passageCtl.signal, rec.scoreTolerance);
         if (p !== passage) return;
         p.retakes.set(rec.key, result);
         setStatus(`${rec.text}：${result.score} 分${result.issue ? '，' + result.issue : ''}`);
@@ -2090,6 +2104,7 @@ Return only compact JSON: {"said":"..."}`;
         if (Number.isInteger(saved.targetCount) && saved.targetCount >= 3 && saved.targetCount <= DEFAULT_TARGET_COUNT) config.targetCount = Math.min(saved.targetCount, maxTargetCount);
         if (typeof saved.autoStop === 'boolean') config.autoStop = saved.autoStop;
         if (typeof saved.autoDemo === 'boolean') config.autoDemo = saved.autoDemo;
+        if (Object.hasOwn(SCORE_TOLERANCE, saved.scoreTolerance)) config.scoreTolerance = saved.scoreTolerance;
       }
       fillSettings();
     }
@@ -2098,6 +2113,7 @@ Return only compact JSON: {"said":"..."}`;
       el.targetCount.value = config.targetCount;
       el.autoStop.checked = config.autoStop;
       el.autoDemo.checked = config.autoDemo;
+      el.scoreTolerance.value = config.scoreTolerance;
     }
     async function loadEnvConfig() {
       if (MOCK || !/^https?:$/.test(location.protocol)) return;
@@ -2126,7 +2142,7 @@ Return only compact JSON: {"said":"..."}`;
         return;
       }
       const regenerate = count !== config.targetCount;
-      const preferences = { targetCount: count, autoStop: el.autoStop.checked, autoDemo: el.autoDemo.checked };
+      const preferences = { targetCount: count, autoStop: el.autoStop.checked, autoDemo: el.autoDemo.checked, scoreTolerance: el.scoreTolerance.value };
       Object.assign(config, preferences);
       saveJson(STORE.settings, preferences, '无法保存设置。');
       removeStored(STORE.keys);
@@ -2169,13 +2185,13 @@ Return only compact JSON: {"said":"..."}`;
     });
 
     // ===== Controls and hotkeys =====
-    function onSpace() {
+    function toggleRecording() {
       if (wordRec) return stopWordRecording();
       if (state === 'recording') return stopRecording();
       if (['demo', 'ready', 'scored'].includes(state)) return startRecording();
       if (state === 'scoring') setStatus('评分中，请稍候…');
     }
-    el.record.addEventListener('click', onSpace);
+    el.record.addEventListener('click', toggleRecording);
     el.next.addEventListener('click', nextPassage);
     el.playA.addEventListener('click', () => playVoice('A'));
     el.playB.addEventListener('click', () => playVoice('B'));
@@ -2189,11 +2205,11 @@ Return only compact JSON: {"said":"..."}`;
       }
       const run = action => { event.preventDefault(); if (!event.repeat) action(); };
       if (el.settings.contains(event.target) && [' ', 'Spacebar', 'Enter'].includes(key)) return;
-      if (key === ' ' || key === 'Spacebar') run(onSpace);
+      if (key === ' ' || key === 'Spacebar') run(toggleDemoPlayback);
       else if (key === 'Enter') run(nextPassage);
       else if (key === '1') run(() => playVoice('A'));
       else if (key === '2') run(() => playVoice('B'));
-      else if (key === 'n') run(toggleDemoPlayback);
+      else if (key === 'n') run(toggleRecording);
       else if ((key === 'ArrowDown' || key === 'ArrowUp') && !el.corrections.hidden && el.correctionList.children.length) {
         event.preventDefault();
         moveSelection(key === 'ArrowDown' ? 1 : -1);
@@ -2351,7 +2367,7 @@ Return only compact JSON: {"said":"..."}`;
       finish('LIVETEST');
     }
 
-    function synthReading(refDur, { midPauseAt = null, gap = 0.8, tail = 1.8, pauses = [] } = {}) {
+    function synthReading(refDur, { midPauseAt = null, gap = 0.8, tail = 3.2, pauses = [] } = {}) {
       const out = [];
       const noise = seconds => { for (let i = 0; i < seconds * RATE; i++) out.push((Math.random() * 2 - 1) * 0.003); };
       const burst = seconds => { for (let i = 0; i < seconds * RATE; i++) out.push(0.2 * Math.sin(2 * Math.PI * 220 * out.length / RATE)); };
@@ -2463,11 +2479,12 @@ Return only compact JSON: {"said":"..."}`;
       // weak-word rule
       const entries = list => list.map(([key, score]) => ({ key, score }));
       const keysOf = list => weakWords(entries(list)).map(entry => entry.key).join(',');
-      check('weak: reds + lowest yellows to 5', keysOf([['a', 10], ['b', 45], ['c', 60], ['d', 75], ['e', 55], ['f', 79], ['g', 95]]) === 'a,b,e,c,d');
-      check('weak: >=5 reds only reds', keysOf([['a', 1], ['b', 2], ['c', 3], ['d', 4], ['e', 5], ['f', 50], ['y', 60]]) === 'a,b,c,d,e,f');
+      check('weak: all reds and yellows', keysOf([['a', 10], ['b', 45], ['c', 60], ['d', 75], ['e', 55], ['f', 79], ['g', 95]]) === 'a,b,e,c,d,f');
+      check('weak: yellows kept even with many reds', keysOf([['a', 1], ['b', 2], ['c', 3], ['d', 4], ['e', 5], ['f', 50], ['y', 60]]) === 'a,b,c,d,e,f,y');
       check('weak: fewer than 5 available', keysOf([['x', 30], ['y', 70], ['z', 90]]) === 'x,y' && keysOf([['z', 90]]) === '');
       check('weak: dedupe by key keeps lowest', keysOf([['a', 70], ['a', 40], ['b', 85]]) === 'a' && weakWords(entries([['a', 70], ['a', 40]]))[0].score === 40);
       // SentenceTracker on synthetic audio
+      check('score tolerance', scoreFromSaid('think', ['sink'], 'strict').score === scoreFromSaid('think', ['sink']).score - 10 && scoreFromSaid('think', ['sink'], 'lenient').score === scoreFromSaid('think', ['sink']).score + 10);
       const ref = [2.0, 1.5, 2.5];
       const normal = runTracker(ref, { midPauseAt: 0.3 });
       const inGap = normal.cuts.every((cut, k) => cut.end > normal.gaps[k][0] && cut.end < normal.gaps[k][1]);
@@ -2558,15 +2575,15 @@ Return only compact JSON: {"said":"..."}`;
         await waitFor(() => state === 'ready', 15000, 'demo end');
         check('demo played every sentence', Mock.played >= p.sentences.length, `played=${Mock.played}`);
         await prefetch.promise;
-        // Flow 2: real mic capture (fake device), Space start/stop
+        // Flow 2: real mic capture (fake device), N start/stop
         const firstStatsCount = stats.count;
-        press(' ');
+        press('n');
         await waitFor(() => state === 'recording', 8000, 'mic recording');
         await sleep(1500);
         const captured = attempt.tracker.buffer.length;
         check('mic capture at 16 kHz', captured > RATE * 1.0 && captured < RATE * 2.5, `${captured} samples via ${capture.kind}, ctx ${capture.context.sampleRate} Hz, level ${attempt.tracker.level.toFixed(3)}`);
-        press(' ');
-        check('Space stops -> scoring', state === 'scoring' || state === 'scored', state);
+        press('n');
+        check('N stops -> scoring', state === 'scoring' || state === 'scored', state);
         await waitFor(() => state === 'scored', 10000, 'mic scoring');
         const micAttempt = attempt;
         check('mic attempt scored + first-attempt stats', micAttempt.merged.total != null && stats.count === firstStatsCount + 1 && el.overall.textContent !== '—',
@@ -2595,10 +2612,12 @@ Return only compact JSON: {"said":"..."}`;
           el.total.textContent.startsWith('总分'), `${colored}/${scorable} ${el.total.textContent}`);
         const expected = weakEntries(p, a.merged).map(entry => entry.key);
         const shown = [...el.correctionList.children].map(li => li.dataset.key);
-        const red = new Set(p.tokens.filter(token => token.scorable && a.merged.words[token.i].score <= 50).map(token => token.key));
-        check('correction list follows rule', JSON.stringify(expected) === JSON.stringify(shown) && [...red].every(key => shown.includes(key)) &&
-          (red.size >= 5 || shown.length === Math.min(5, new Set(p.tokens.filter(token => token.scorable && a.merged.words[token.i].score <= 80).map(token => token.key)).size)),
-          shown.join(','));
+        const weakKeys = new Set(p.tokens.filter(token => {
+          const word = a.merged.words[token.i];
+          return token.scorable && word?.score != null && word.score <= 80 && !isMissedWord(word);
+        }).map(token => token.key));
+        check('correction list follows rule', JSON.stringify(expected) === JSON.stringify(shown) &&
+          shown.length === weakKeys.size && shown.every(key => weakKeys.has(key)), shown.join(','));
         const synthKeys = [...wordAudio.keys()];
         const weakPerSegment = a.segments.flatMap(job => [...job.result.scores].filter(([, value]) => value.score <= 50).map(([i]) => `${p.tokens[i].key}|${p.voices.A}`));
         check('word TTS kicked off per segment (red words + targets)', weakPerSegment.every(id => wordAudio.has(id)) &&
