@@ -63,7 +63,8 @@ const server = http.createServer(async (req, res) => {
       deepseekModel: setting('DEEPSEEK_MODEL'),
       scoreKey: setting('SCORE_API_KEY'),
       scoreBaseUrl: setting('SCORE_BASE_URL'),
-      scoreModel: setting('SCORE_MODEL')
+      scoreModel: setting('SCORE_MODEL'),
+      scoreModel2: setting('SCORE_MODEL_2')
     }));
     return;
   }
