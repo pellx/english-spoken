@@ -66,7 +66,7 @@ npm start
 
 ## 词库
 
-内置 686 个词（[data/words.json](data/words.json)，与网页内嵌一致）。在“设置”里点“导入词库 JSON”可以换成自己的词库，格式二选一：
+内置词库取自整理后的 [data/words.json](data/words.json)，源文件共 445 个词条。当前朗读出题会从其中符合单词格式的 332 个词条选词。在“设置”里点“导入词库 JSON”可以换成自己的词库，格式二选一：
 
 ```json
 [{ "en": "garden", "zh": "花园" }, { "en": "afford", "zh": "负担得起" }]

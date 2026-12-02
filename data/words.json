@@ -1,2746 +1,1782 @@
 [
   {
-    "en": "absolute",
-    "zh": "绝对的；完全的"
+    "en": "artworks",
+    "zh": "艺术作品"
   },
   {
-    "en": "accept",
-    "zh": "接受"
+    "en": "cartoon",
+    "zh": "动画片"
   },
   {
-    "en": "account",
-    "zh": "账户；描述"
+    "en": "classical literature",
+    "zh": "古典文学"
   },
   {
-    "en": "achieve",
-    "zh": "实现；达到"
+    "en": "folk art",
+    "zh": "民间艺术"
   },
   {
-    "en": "acquire",
-    "zh": "获得；学到"
+    "en": "collected works",
+    "zh": "文集"
   },
   {
-    "en": "action",
-    "zh": "行动；举动"
+    "en": "collection",
+    "zh": "作品集；收藏品"
   },
   {
-    "en": "active",
-    "zh": "积极的；活跃的"
+    "en": "masterpiece",
+    "zh": "杰作"
   },
   {
-    "en": "adapt",
-    "zh": "适应；改编"
+    "en": "oil painting",
+    "zh": "油画"
   },
   {
-    "en": "add",
-    "zh": "增加；添加"
+    "en": "sculpture",
+    "zh": "雕塑"
   },
   {
-    "en": "address",
-    "zh": "地址；演说；处理"
+    "en": "architecture",
+    "zh": "建筑"
   },
   {
-    "en": "admire",
-    "zh": "钦佩；欣赏"
+    "en": "concert",
+    "zh": "音乐会"
   },
   {
-    "en": "admit",
-    "zh": "承认；准许进入"
+    "en": "drama",
+    "zh": "戏剧"
   },
   {
-    "en": "adopt",
-    "zh": "采用；收养"
+    "en": "musical",
+    "zh": "音乐剧；音乐的；音乐剧的"
   },
   {
-    "en": "advice",
-    "zh": "建议（名词）"
+    "en": "instrument",
+    "zh": "乐器；器械；仪器"
   },
   {
-    "en": "advise",
-    "zh": "建议（动词）；劝告"
+    "en": "orchestra",
+    "zh": "管弦乐队"
   },
   {
-    "en": "afford",
-    "zh": "负担得起"
+    "en": "band",
+    "zh": "乐队"
   },
   {
-    "en": "afraid",
-    "zh": "害怕的"
+    "en": "compose",
+    "zh": "创作（乐曲、诗歌等）"
   },
   {
-    "en": "agree",
-    "zh": "同意"
+    "en": "graffiti",
+    "zh": "涂鸦"
   },
   {
-    "en": "aid",
-    "zh": "帮助；援助"
-  },
-  {
-    "en": "aim",
-    "zh": "目标；瞄准"
-  },
-  {
-    "en": "allow",
-    "zh": "允许"
-  },
-  {
-    "en": "alone",
-    "zh": "独自的"
-  },
-  {
-    "en": "aloud",
-    "zh": "大声地"
-  },
-  {
-    "en": "amber",
-    "zh": "琥珀色（原图拼写待核）"
-  },
-  {
-    "en": "ancient",
-    "zh": "古代的"
-  },
-  {
-    "en": "answer",
-    "zh": "回答；答案"
-  },
-  {
-    "en": "appear",
-    "zh": "出现；似乎"
-  },
-  {
-    "en": "apply",
-    "zh": "申请；应用"
-  },
-  {
-    "en": "approach",
-    "zh": "接近；方法"
-  },
-  {
-    "en": "area",
-    "zh": "地区；领域"
-  },
-  {
-    "en": "argue",
-    "zh": "争论；主张"
-  },
-  {
-    "en": "arrange",
-    "zh": "安排；整理"
-  },
-  {
-    "en": "arrive",
-    "zh": "到达"
-  },
-  {
-    "en": "ask",
-    "zh": "询问；请求"
-  },
-  {
-    "en": "asleep",
-    "zh": "睡着的"
-  },
-  {
-    "en": "aspect",
-    "zh": "方面"
-  },
-  {
-    "en": "assess",
-    "zh": "评估"
-  },
-  {
-    "en": "assume",
-    "zh": "假定；承担"
-  },
-  {
-    "en": "attempt",
-    "zh": "尝试"
-  },
-  {
-    "en": "attend",
-    "zh": "参加；出席"
-  },
-  {
-    "en": "attention",
-    "zh": "注意；关注"
-  },
-  {
-    "en": "attitude",
-    "zh": "态度"
-  },
-  {
-    "en": "author",
-    "zh": "作者"
-  },
-  {
-    "en": "avoid",
-    "zh": "避免"
-  },
-  {
-    "en": "awake",
-    "zh": "醒着的"
-  },
-  {
-    "en": "award",
-    "zh": "奖项；授予"
-  },
-  {
-    "en": "aware",
-    "zh": "意识到的"
-  },
-  {
-    "en": "balance",
-    "zh": "平衡"
-  },
-  {
-    "en": "base",
-    "zh": "基础；以…为基础"
-  },
-  {
-    "en": "basic",
-    "zh": "基本的"
-  },
-  {
-    "en": "basis",
-    "zh": "基础；根据"
-  },
-  {
-    "en": "beat",
-    "zh": "打败；敲打"
-  },
-  {
-    "en": "behavior",
-    "zh": "行为；举止"
-  },
-  {
-    "en": "belief",
-    "zh": "信念；信仰"
-  },
-  {
-    "en": "benefit",
-    "zh": "益处；受益"
-  },
-  {
-    "en": "bill",
-    "zh": "账单；法案"
-  },
-  {
-    "en": "blame",
-    "zh": "责备"
-  },
-  {
-    "en": "blindly",
-    "zh": "盲目地"
-  },
-  {
-    "en": "block",
-    "zh": "街区；阻塞"
-  },
-  {
-    "en": "board",
-    "zh": "木板；董事会；登机"
-  },
-  {
-    "en": "boil",
-    "zh": "煮沸"
-  },
-  {
-    "en": "boring",
-    "zh": "无聊的"
-  },
-  {
-    "en": "borrow",
-    "zh": "借入"
-  },
-  {
-    "en": "bottom",
-    "zh": "底部"
-  },
-  {
-    "en": "brain",
-    "zh": "大脑"
-  },
-  {
-    "en": "break",
-    "zh": "打破；休息"
-  },
-  {
-    "en": "breath",
-    "zh": "呼吸"
-  },
-  {
-    "en": "brief",
-    "zh": "简短的"
-  },
-  {
-    "en": "bright",
-    "zh": "明亮的；聪明的"
-  },
-  {
-    "en": "broad",
-    "zh": "宽阔的"
-  },
-  {
-    "en": "brush",
-    "zh": "刷子；刷"
-  },
-  {
-    "en": "build",
-    "zh": "建造"
-  },
-  {
-    "en": "burn",
-    "zh": "燃烧"
-  },
-  {
-    "en": "calm",
-    "zh": "平静的；使平静"
-  },
-  {
-    "en": "campus",
-    "zh": "校园"
-  },
-  {
-    "en": "cancel",
-    "zh": "取消"
-  },
-  {
-    "en": "card",
-    "zh": "卡片"
-  },
-  {
-    "en": "care",
-    "zh": "关心；照料"
-  },
-  {
-    "en": "carry",
-    "zh": "携带；运送"
-  },
-  {
-    "en": "case",
-    "zh": "情况；箱子"
-  },
-  {
-    "en": "catch",
-    "zh": "抓住；赶上"
-  },
-  {
-    "en": "cause",
-    "zh": "原因；导致"
-  },
-  {
-    "en": "celebrate",
-    "zh": "庆祝"
-  },
-  {
-    "en": "centre",
-    "zh": "中心"
-  },
-  {
-    "en": "chain",
-    "zh": "链条；连锁"
-  },
-  {
-    "en": "challenge",
-    "zh": "挑战"
-  },
-  {
-    "en": "chance",
-    "zh": "机会"
-  },
-  {
-    "en": "change",
-    "zh": "改变"
-  },
-  {
-    "en": "chat",
-    "zh": "聊天"
-  },
-  {
-    "en": "cheap",
-    "zh": "便宜的"
-  },
-  {
-    "en": "check",
-    "zh": "检查"
-  },
-  {
-    "en": "cheer",
-    "zh": "欢呼；喝彩"
-  },
-  {
-    "en": "choice",
-    "zh": "选择"
-  },
-  {
-    "en": "choose",
-    "zh": "选择"
-  },
-  {
-    "en": "circle",
-    "zh": "圆圈；圈出"
-  },
-  {
-    "en": "claim",
-    "zh": "声称；索赔"
-  },
-  {
-    "en": "clean",
-    "zh": "干净的；打扫"
-  },
-  {
-    "en": "clear",
-    "zh": "清楚的；清理"
-  },
-  {
-    "en": "click",
-    "zh": "点击"
-  },
-  {
-    "en": "climb",
-    "zh": "攀登"
-  },
-  {
-    "en": "clock",
-    "zh": "时钟"
-  },
-  {
-    "en": "close",
-    "zh": "关闭；接近的"
-  },
-  {
-    "en": "coach",
-    "zh": "教练；长途汽车"
-  },
-  {
-    "en": "collect",
-    "zh": "收集"
-  },
-  {
-    "en": "comfortable",
-    "zh": "舒适的"
-  },
-  {
-    "en": "common",
-    "zh": "常见的；共同的"
-  },
-  {
-    "en": "communicate",
-    "zh": "交流"
-  },
-  {
-    "en": "company",
-    "zh": "公司；陪伴"
-  },
-  {
-    "en": "compare",
-    "zh": "比较"
-  },
-  {
-    "en": "complete",
-    "zh": "完成；完整的"
-  },
-  {
-    "en": "concern",
-    "zh": "担心；涉及"
-  },
-  {
-    "en": "condition",
-    "zh": "条件；状况"
-  },
-  {
-    "en": "conduct",
-    "zh": "进行；行为"
-  },
-  {
-    "en": "confident",
-    "zh": "自信的"
-  },
-  {
-    "en": "conflict",
-    "zh": "冲突"
-  },
-  {
-    "en": "connect",
-    "zh": "连接"
-  },
-  {
-    "en": "consider",
-    "zh": "考虑"
-  },
-  {
-    "en": "contain",
-    "zh": "包含"
-  },
-  {
-    "en": "content",
-    "zh": "内容；满足的"
-  },
-  {
-    "en": "contest",
-    "zh": "比赛"
-  },
-  {
-    "en": "context",
-    "zh": "上下文；背景"
-  },
-  {
-    "en": "continue",
-    "zh": "继续"
-  },
-  {
-    "en": "control",
-    "zh": "控制"
-  },
-  {
-    "en": "convenient",
-    "zh": "方便的"
-  },
-  {
-    "en": "cool",
-    "zh": "凉爽的；酷的"
-  },
-  {
-    "en": "copy",
-    "zh": "复制；副本"
-  },
-  {
-    "en": "core",
-    "zh": "核心"
-  },
-  {
-    "en": "correct",
-    "zh": "正确的；改正"
-  },
-  {
-    "en": "cost",
-    "zh": "花费；成本"
-  },
-  {
-    "en": "cotton",
-    "zh": "棉花；棉制的"
-  },
-  {
-    "en": "courage",
-    "zh": "勇气"
-  },
-  {
-    "en": "course",
-    "zh": "课程；过程"
-  },
-  {
-    "en": "cover",
-    "zh": "覆盖；封面"
-  },
-  {
-    "en": "create",
-    "zh": "创造"
-  },
-  {
-    "en": "creative",
-    "zh": "有创造力的"
-  },
-  {
-    "en": "crowd",
-    "zh": "人群"
-  },
-  {
-    "en": "crowded",
-    "zh": "拥挤的"
-  },
-  {
-    "en": "cry",
-    "zh": "哭；喊叫"
-  },
-  {
-    "en": "culture",
-    "zh": "文化"
-  },
-  {
-    "en": "curious",
-    "zh": "好奇的"
-  },
-  {
-    "en": "cut",
-    "zh": "切；削减"
-  },
-  {
-    "en": "cycle",
-    "zh": "循环；骑自行车"
-  },
-  {
-    "en": "daily",
-    "zh": "每日的"
-  },
-  {
-    "en": "damage",
-    "zh": "损害"
-  },
-  {
-    "en": "dance",
-    "zh": "跳舞"
-  },
-  {
-    "en": "danger",
-    "zh": "危险"
-  },
-  {
-    "en": "dangerous",
-    "zh": "危险的"
-  },
-  {
-    "en": "data",
-    "zh": "数据"
-  },
-  {
-    "en": "deadline",
-    "zh": "截止日期"
-  },
-  {
-    "en": "deal",
-    "zh": "处理；交易"
-  },
-  {
-    "en": "decide",
-    "zh": "决定"
-  },
-  {
-    "en": "decision",
-    "zh": "决定"
-  },
-  {
-    "en": "decorate",
-    "zh": "装饰"
-  },
-  {
-    "en": "deeply",
-    "zh": "深深地"
-  },
-  {
-    "en": "degree",
-    "zh": "程度；学位；度"
-  },
-  {
-    "en": "deliver",
-    "zh": "递送；发表"
-  },
-  {
-    "en": "depend",
-    "zh": "依靠；取决于"
-  },
-  {
-    "en": "design",
-    "zh": "设计"
-  },
-  {
-    "en": "destroy",
-    "zh": "破坏"
-  },
-  {
-    "en": "detail",
-    "zh": "细节"
-  },
-  {
-    "en": "develop",
-    "zh": "发展；开发"
-  },
-  {
-    "en": "device",
-    "zh": "装置"
-  },
-  {
-    "en": "diary",
-    "zh": "日记"
-  },
-  {
-    "en": "diet",
-    "zh": "饮食"
-  },
-  {
-    "en": "different",
-    "zh": "不同的"
-  },
-  {
-    "en": "difficult",
-    "zh": "困难的"
-  },
-  {
-    "en": "dig",
-    "zh": "挖"
-  },
-  {
-    "en": "digital",
-    "zh": "数字的"
-  },
-  {
-    "en": "direct",
-    "zh": "直接的；指导"
-  },
-  {
-    "en": "directly",
-    "zh": "直接地"
-  },
-  {
-    "en": "dirty",
-    "zh": "脏的"
-  },
-  {
-    "en": "discover",
-    "zh": "发现"
-  },
-  {
-    "en": "discuss",
-    "zh": "讨论"
-  },
-  {
-    "en": "dive",
-    "zh": "潜水；跳水"
-  },
-  {
-    "en": "diverse",
-    "zh": "多样的"
-  },
-  {
-    "en": "divide",
-    "zh": "分开；划分"
-  },
-  {
-    "en": "document",
-    "zh": "文件"
-  },
-  {
-    "en": "donate",
-    "zh": "捐赠"
-  },
-  {
-    "en": "double",
-    "zh": "双倍的"
-  },
-  {
-    "en": "doubt",
-    "zh": "怀疑"
-  },
-  {
-    "en": "draw",
-    "zh": "画；吸引"
-  },
-  {
-    "en": "dream",
-    "zh": "梦想"
-  },
-  {
-    "en": "drop",
-    "zh": "掉落；下降"
-  },
-  {
-    "en": "dry",
-    "zh": "干的；弄干"
-  },
-  {
-    "en": "duty",
-    "zh": "职责"
-  },
-  {
-    "en": "easy",
-    "zh": "容易的"
-  },
-  {
-    "en": "eat",
-    "zh": "吃"
-  },
-  {
-    "en": "effect",
-    "zh": "影响；效果"
-  },
-  {
-    "en": "effective",
-    "zh": "有效的"
-  },
-  {
-    "en": "effort",
-    "zh": "努力"
-  },
-  {
-    "en": "empty",
-    "zh": "空的"
-  },
-  {
-    "en": "encourage",
-    "zh": "鼓励"
-  },
-  {
-    "en": "energy",
-    "zh": "能量；精力"
-  },
-  {
-    "en": "enjoy",
-    "zh": "享受"
-  },
-  {
-    "en": "enough",
-    "zh": "足够的"
-  },
-  {
-    "en": "enter",
-    "zh": "进入"
-  },
-  {
-    "en": "equal",
-    "zh": "平等的"
-  },
-  {
-    "en": "event",
-    "zh": "事件"
-  },
-  {
-    "en": "exam",
-    "zh": "考试"
-  },
-  {
-    "en": "exchange",
-    "zh": "交换；交流"
-  },
-  {
-    "en": "excited",
-    "zh": "兴奋的"
-  },
-  {
-    "en": "exciting",
-    "zh": "令人兴奋的"
-  },
-  {
-    "en": "exercise",
-    "zh": "锻炼；练习"
-  },
-  {
-    "en": "expect",
-    "zh": "期望"
-  },
-  {
-    "en": "expert",
-    "zh": "专家"
-  },
-  {
-    "en": "explain",
-    "zh": "解释"
-  },
-  {
-    "en": "express",
-    "zh": "表达"
-  },
-  {
-    "en": "factor",
-    "zh": "因素"
-  },
-  {
-    "en": "factory",
-    "zh": "工厂"
-  },
-  {
-    "en": "familiar",
-    "zh": "熟悉的"
-  },
-  {
-    "en": "family",
-    "zh": "家庭"
-  },
-  {
-    "en": "famous",
-    "zh": "著名的"
-  },
-  {
-    "en": "fear",
-    "zh": "害怕"
-  },
-  {
-    "en": "feature",
-    "zh": "特点"
-  },
-  {
-    "en": "feed",
-    "zh": "喂养"
-  },
-  {
-    "en": "field",
-    "zh": "田地；领域"
-  },
-  {
-    "en": "fill",
-    "zh": "填充"
-  },
-  {
-    "en": "final",
-    "zh": "最后的"
-  },
-  {
-    "en": "find",
-    "zh": "找到"
-  },
-  {
-    "en": "firm",
-    "zh": "公司；坚定的"
-  },
-  {
-    "en": "fit",
-    "zh": "适合；健康的"
-  },
-  {
-    "en": "fix",
-    "zh": "修理；固定"
-  },
-  {
-    "en": "flash",
-    "zh": "闪光"
-  },
-  {
-    "en": "flesh",
-    "zh": "肉"
-  },
-  {
-    "en": "focus",
-    "zh": "集中；焦点"
-  },
-  {
-    "en": "follow",
-    "zh": "跟随"
-  },
-  {
-    "en": "following",
-    "zh": "接下来的"
-  },
-  {
-    "en": "force",
-    "zh": "力量；强迫"
-  },
-  {
-    "en": "form",
-    "zh": "形成；形式"
-  },
-  {
-    "en": "formal",
-    "zh": "正式的"
-  },
-  {
-    "en": "free",
-    "zh": "自由的；免费的"
-  },
-  {
-    "en": "fresh",
-    "zh": "新鲜的"
-  },
-  {
-    "en": "friend",
-    "zh": "朋友"
-  },
-  {
-    "en": "fruit",
-    "zh": "水果"
-  },
-  {
-    "en": "fuel",
-    "zh": "燃料"
-  },
-  {
-    "en": "fun",
-    "zh": "乐趣"
-  },
-  {
-    "en": "function",
-    "zh": "功能"
-  },
-  {
-    "en": "funny",
-    "zh": "有趣的"
-  },
-  {
-    "en": "gain",
-    "zh": "获得"
-  },
-  {
-    "en": "gate",
-    "zh": "大门"
-  },
-  {
-    "en": "general",
-    "zh": "普通的；将军"
-  },
-  {
-    "en": "generous",
-    "zh": "慷慨的"
-  },
-  {
-    "en": "gentle",
-    "zh": "温柔的"
-  },
-  {
-    "en": "gift",
-    "zh": "礼物"
-  },
-  {
-    "en": "glance",
-    "zh": "一瞥"
-  },
-  {
-    "en": "goal",
-    "zh": "目标"
-  },
-  {
-    "en": "grab",
-    "zh": "抓取"
-  },
-  {
-    "en": "grade",
-    "zh": "年级；分数"
-  },
-  {
-    "en": "grass",
-    "zh": "草"
-  },
-  {
-    "en": "great",
-    "zh": "伟大的"
-  },
-  {
-    "en": "group",
-    "zh": "小组"
-  },
-  {
-    "en": "grow",
-    "zh": "生长"
-  },
-  {
-    "en": "growth",
-    "zh": "增长"
-  },
-  {
-    "en": "guess",
-    "zh": "猜测"
-  },
-  {
-    "en": "guide",
-    "zh": "指导；指南"
-  },
-  {
-    "en": "habit",
-    "zh": "习惯"
-  },
-  {
-    "en": "handle",
-    "zh": "处理；把手"
-  },
-  {
-    "en": "hang",
-    "zh": "悬挂"
-  },
-  {
-    "en": "happen",
-    "zh": "发生"
-  },
-  {
-    "en": "harm",
-    "zh": "伤害"
-  },
-  {
-    "en": "health",
-    "zh": "健康"
-  },
-  {
-    "en": "healthy",
-    "zh": "健康的"
-  },
-  {
-    "en": "hear",
-    "zh": "听见"
-  },
-  {
-    "en": "heart",
-    "zh": "心脏"
-  },
-  {
-    "en": "height",
-    "zh": "高度"
-  },
-  {
-    "en": "hero",
-    "zh": "英雄"
-  },
-  {
-    "en": "hide",
-    "zh": "隐藏"
-  },
-  {
-    "en": "high",
-    "zh": "高的"
-  },
-  {
-    "en": "hill",
-    "zh": "小山"
-  },
-  {
-    "en": "history",
-    "zh": "历史"
-  },
-  {
-    "en": "hit",
-    "zh": "打击；轰动"
-  },
-  {
-    "en": "hobby",
-    "zh": "爱好"
-  },
-  {
-    "en": "hold",
-    "zh": "握住；举办"
-  },
-  {
-    "en": "honest",
-    "zh": "诚实的"
-  },
-  {
-    "en": "honesty",
-    "zh": "诚实"
-  },
-  {
-    "en": "hope",
-    "zh": "希望"
-  },
-  {
-    "en": "hormone",
-    "zh": "激素（原图拼写待核）"
-  },
-  {
-    "en": "horrible",
-    "zh": "可怕的"
-  },
-  {
-    "en": "host",
-    "zh": "主人；主办"
-  },
-  {
-    "en": "hunt",
-    "zh": "打猎；搜寻"
-  },
-  {
-    "en": "idea",
-    "zh": "想法"
-  },
-  {
-    "en": "identity",
-    "zh": "身份"
-  },
-  {
-    "en": "imagine",
-    "zh": "想象"
-  },
-  {
-    "en": "impact",
-    "zh": "影响；冲击"
-  },
-  {
-    "en": "improve",
-    "zh": "改善"
-  },
-  {
-    "en": "include",
-    "zh": "包括"
-  },
-  {
-    "en": "increase",
-    "zh": "增加"
-  },
-  {
-    "en": "independent",
-    "zh": "独立的"
+    "en": "abstract",
+    "zh": "抽象的"
   },
   {
     "en": "inspire",
-    "zh": "激励"
+    "zh": "鼓舞；激起；给……以灵感"
   },
   {
-    "en": "interest",
-    "zh": "兴趣"
+    "en": "inspiration",
+    "zh": "灵感"
   },
   {
-    "en": "internet",
-    "zh": "互联网"
+    "en": "imagination",
+    "zh": "想象力"
   },
   {
-    "en": "interview",
-    "zh": "面试；采访"
+    "en": "possess a natural talent for...",
+    "zh": "有……的天赋"
   },
   {
-    "en": "introduce",
-    "zh": "介绍"
+    "en": "civilise/civilize",
+    "zh": "使文明；使开化"
   },
   {
-    "en": "invite",
-    "zh": "邀请"
+    "en": "cultural differences",
+    "zh": "文化差异"
   },
   {
-    "en": "involve",
-    "zh": "涉及"
+    "en": "culture shock",
+    "zh": "文化冲击"
   },
   {
-    "en": "issue",
-    "zh": "问题；发行"
+    "en": "diversity",
+    "zh": "多样性"
   },
   {
-    "en": "job",
-    "zh": "工作"
+    "en": "fashionable",
+    "zh": "时尚的"
   },
   {
-    "en": "join",
-    "zh": "加入"
+    "en": "philosophy",
+    "zh": "哲学"
   },
   {
-    "en": "journey",
-    "zh": "旅程"
+    "en": "academy",
+    "zh": "研究院；专门学校"
   },
   {
-    "en": "joy",
-    "zh": "快乐"
+    "en": "academic",
+    "zh": "学术的；大学教师"
   },
   {
-    "en": "judge",
-    "zh": "判断；法官"
+    "en": "institute",
+    "zh": "研究所；学院"
   },
   {
-    "en": "jump",
-    "zh": "跳"
+    "en": "apply to sb (for ...)",
+    "zh": "向某人申请……"
   },
   {
-    "en": "keep",
-    "zh": "保持"
-  },
-  {
-    "en": "key",
-    "zh": "钥匙；关键的"
-  },
-  {
-    "en": "knock",
-    "zh": "敲"
-  },
-  {
-    "en": "know",
-    "zh": "知道"
-  },
-  {
-    "en": "label",
-    "zh": "标签"
-  },
-  {
-    "en": "lake",
-    "zh": "湖"
-  },
-  {
-    "en": "land",
-    "zh": "陆地；降落"
-  },
-  {
-    "en": "last",
-    "zh": "最后的；持续"
-  },
-  {
-    "en": "laugh",
-    "zh": "笑"
-  },
-  {
-    "en": "lay",
-    "zh": "放置"
-  },
-  {
-    "en": "lead",
-    "zh": "领导；通向"
-  },
-  {
-    "en": "leaf",
-    "zh": "树叶"
-  },
-  {
-    "en": "learning",
-    "zh": "学习"
-  },
-  {
-    "en": "leave",
-    "zh": "离开；留下"
-  },
-  {
-    "en": "lecture",
-    "zh": "讲座"
-  },
-  {
-    "en": "lend",
-    "zh": "借出"
-  },
-  {
-    "en": "lesson",
-    "zh": "课"
-  },
-  {
-    "en": "level",
-    "zh": "水平"
-  },
-  {
-    "en": "lie",
-    "zh": "躺；说谎"
-  },
-  {
-    "en": "life",
-    "zh": "生活；生命"
-  },
-  {
-    "en": "lift",
-    "zh": "举起；电梯"
-  },
-  {
-    "en": "light",
-    "zh": "光；轻的"
-  },
-  {
-    "en": "limit",
-    "zh": "限制"
-  },
-  {
-    "en": "listen",
-    "zh": "听"
-  },
-  {
-    "en": "little",
-    "zh": "小的"
-  },
-  {
-    "en": "live",
-    "zh": "居住；现场的"
-  },
-  {
-    "en": "lively",
-    "zh": "活泼的"
-  },
-  {
-    "en": "lonely",
-    "zh": "孤独的"
-  },
-  {
-    "en": "look",
-    "zh": "看"
-  },
-  {
-    "en": "loss",
-    "zh": "损失"
-  },
-  {
-    "en": "loud",
-    "zh": "大声的"
-  },
-  {
-    "en": "low",
-    "zh": "低的"
-  },
-  {
-    "en": "luck",
-    "zh": "运气"
-  },
-  {
-    "en": "main",
-    "zh": "主要的"
-  },
-  {
-    "en": "mainly",
-    "zh": "主要地"
-  },
-  {
-    "en": "maintain",
-    "zh": "维持"
-  },
-  {
-    "en": "major",
-    "zh": "主要的；专业"
-  },
-  {
-    "en": "manage",
-    "zh": "管理；设法"
-  },
-  {
-    "en": "manner",
-    "zh": "方式；举止"
-  },
-  {
-    "en": "match",
-    "zh": "比赛；匹配"
-  },
-  {
-    "en": "material",
-    "zh": "材料"
-  },
-  {
-    "en": "mean",
-    "zh": "意味着"
-  },
-  {
-    "en": "meaning",
-    "zh": "意义"
-  },
-  {
-    "en": "meaningful",
-    "zh": "有意义的"
-  },
-  {
-    "en": "measure",
-    "zh": "测量；措施"
-  },
-  {
-    "en": "medical",
-    "zh": "医学的"
-  },
-  {
-    "en": "meet",
-    "zh": "遇见；满足"
-  },
-  {
-    "en": "memory",
-    "zh": "记忆"
-  },
-  {
-    "en": "mental",
-    "zh": "精神的；智力的"
-  },
-  {
-    "en": "mention",
-    "zh": "提及"
-  },
-  {
-    "en": "message",
-    "zh": "信息"
-  },
-  {
-    "en": "method",
-    "zh": "方法"
-  },
-  {
-    "en": "middle",
-    "zh": "中间的"
-  },
-  {
-    "en": "mind",
-    "zh": "头脑；介意"
-  },
-  {
-    "en": "mistake",
-    "zh": "错误"
-  },
-  {
-    "en": "model",
-    "zh": "模型；模特"
-  },
-  {
-    "en": "moment",
-    "zh": "时刻"
-  },
-  {
-    "en": "monitor",
-    "zh": "监控；班长"
-  },
-  {
-    "en": "move",
-    "zh": "移动"
-  },
-  {
-    "en": "movement",
-    "zh": "运动"
-  },
-  {
-    "en": "movie",
-    "zh": "电影"
-  },
-  {
-    "en": "narrative",
-    "zh": "叙述"
-  },
-  {
-    "en": "national",
-    "zh": "国家的"
-  },
-  {
-    "en": "natural",
-    "zh": "自然的"
-  },
-  {
-    "en": "nature",
-    "zh": "自然"
-  },
-  {
-    "en": "need",
-    "zh": "需要"
-  },
-  {
-    "en": "nervous",
-    "zh": "紧张的"
-  },
-  {
-    "en": "normal",
-    "zh": "正常的"
-  },
-  {
-    "en": "nose",
-    "zh": "鼻子"
-  },
-  {
-    "en": "note",
-    "zh": "笔记；注意"
-  },
-  {
-    "en": "novel",
-    "zh": "小说"
-  },
-  {
-    "en": "observe",
-    "zh": "观察"
-  },
-  {
-    "en": "offer",
-    "zh": "提供"
-  },
-  {
-    "en": "old",
-    "zh": "老的"
-  },
-  {
-    "en": "online",
-    "zh": "在线的"
-  },
-  {
-    "en": "openly",
-    "zh": "公开地"
-  },
-  {
-    "en": "option",
-    "zh": "选择"
-  },
-  {
-    "en": "order",
-    "zh": "顺序；命令；订购"
-  },
-  {
-    "en": "organize",
-    "zh": "组织"
-  },
-  {
-    "en": "pace",
-    "zh": "步伐；速度"
-  },
-  {
-    "en": "pack",
-    "zh": "打包；包"
-  },
-  {
-    "en": "packet",
-    "zh": "小包"
-  },
-  {
-    "en": "pain",
-    "zh": "疼痛"
-  },
-  {
-    "en": "paint",
-    "zh": "绘画；油漆"
-  },
-  {
-    "en": "passion",
-    "zh": "热情"
-  },
-  {
-    "en": "past",
-    "zh": "过去"
-  },
-  {
-    "en": "patient",
-    "zh": "病人；耐心的"
-  },
-  {
-    "en": "pattern",
-    "zh": "模式"
-  },
-  {
-    "en": "peace",
-    "zh": "和平"
-  },
-  {
-    "en": "perform",
-    "zh": "表演；执行"
-  },
-  {
-    "en": "period",
-    "zh": "时期；一节课"
-  },
-  {
-    "en": "permit",
-    "zh": "允许"
-  },
-  {
-    "en": "personal",
-    "zh": "个人的"
-  },
-  {
-    "en": "physical",
-    "zh": "身体的；物理的"
-  },
-  {
-    "en": "pick",
-    "zh": "挑选；摘"
-  },
-  {
-    "en": "picture",
-    "zh": "图片"
-  },
-  {
-    "en": "piece",
-    "zh": "一片；一块"
-  },
-  {
-    "en": "plan",
-    "zh": "计划"
-  },
-  {
-    "en": "planning",
-    "zh": "规划"
-  },
-  {
-    "en": "plant",
-    "zh": "植物；种植"
-  },
-  {
-    "en": "plastic",
-    "zh": "塑料"
-  },
-  {
-    "en": "platform",
-    "zh": "站台；平台"
-  },
-  {
-    "en": "point",
-    "zh": "点；指出"
-  },
-  {
-    "en": "police",
-    "zh": "警察"
-  },
-  {
-    "en": "polite",
-    "zh": "礼貌的"
-  },
-  {
-    "en": "popular",
-    "zh": "受欢迎的"
-  },
-  {
-    "en": "position",
-    "zh": "位置；职位"
-  },
-  {
-    "en": "positive",
-    "zh": "积极的"
-  },
-  {
-    "en": "possible",
-    "zh": "可能的"
-  },
-  {
-    "en": "pour",
-    "zh": "倒"
-  },
-  {
-    "en": "power",
-    "zh": "力量；电力"
-  },
-  {
-    "en": "practice",
-    "zh": "练习"
-  },
-  {
-    "en": "praise",
-    "zh": "表扬"
-  },
-  {
-    "en": "prefer",
-    "zh": "更喜欢"
-  },
-  {
-    "en": "prepare",
-    "zh": "准备"
-  },
-  {
-    "en": "present",
-    "zh": "现在的；礼物；呈现"
-  },
-  {
-    "en": "pressure",
-    "zh": "压力"
-  },
-  {
-    "en": "prevent",
-    "zh": "阻止"
-  },
-  {
-    "en": "previous",
-    "zh": "以前的"
-  },
-  {
-    "en": "price",
-    "zh": "价格"
-  },
-  {
-    "en": "primary",
-    "zh": "主要的；初级的"
-  },
-  {
-    "en": "print",
-    "zh": "印刷"
-  },
-  {
-    "en": "private",
-    "zh": "私人的"
-  },
-  {
-    "en": "prize",
-    "zh": "奖品"
-  },
-  {
-    "en": "problem",
-    "zh": "问题"
+    "en": "application",
+    "zh": "申请"
   },
   {
     "en": "process",
-    "zh": "过程；加工"
+    "zh": "过程；程序"
   },
   {
-    "en": "product",
-    "zh": "产品"
+    "en": "letter of recommendation",
+    "zh": "推荐信"
   },
   {
-    "en": "professional",
-    "zh": "专业的"
+    "en": "intense",
+    "zh": "紧张的"
   },
   {
-    "en": "progress",
-    "zh": "进步"
+    "en": "fierce",
+    "zh": "激烈的"
   },
   {
-    "en": "promise",
-    "zh": "承诺"
+    "en": "competition",
+    "zh": "竞争；比赛"
   },
   {
-    "en": "protect",
-    "zh": "保护"
+    "en": "satisfy the entrance requirements",
+    "zh": "满足入学要求"
   },
   {
-    "en": "proud",
-    "zh": "自豪的"
+    "en": "enroll",
+    "zh": "入学；招收"
   },
   {
-    "en": "prove",
-    "zh": "证明"
+    "en": "recruit",
+    "zh": "招募；新成员"
   },
   {
-    "en": "provide",
-    "zh": "提供"
+    "en": "admission",
+    "zh": "入学许可；录取"
   },
   {
-    "en": "public",
-    "zh": "公共的"
+    "en": "campus",
+    "zh": "（大学）校园"
   },
   {
-    "en": "publish",
-    "zh": "出版"
+    "en": "tutor",
+    "zh": "导师；家教；辅导"
   },
   {
-    "en": "purpose",
-    "zh": "目的"
+    "en": "instruct",
+    "zh": "指示；教授"
   },
   {
-    "en": "push",
-    "zh": "推"
+    "en": "lecturer",
+    "zh": "讲师"
   },
   {
-    "en": "puzzle",
-    "zh": "谜题；使困惑"
+    "en": "bachelor",
+    "zh": "学士"
   },
   {
-    "en": "quality",
-    "zh": "质量"
+    "en": "master",
+    "zh": "硕士"
   },
   {
-    "en": "question",
-    "zh": "问题"
+    "en": "graduate/postgraduate student",
+    "zh": "研究生"
   },
   {
-    "en": "quiet",
-    "zh": "安静的"
+    "en": "degree",
+    "zh": "学位"
   },
   {
-    "en": "race",
-    "zh": "比赛；种族"
+    "en": "diploma",
+    "zh": "毕业证书"
   },
   {
-    "en": "raise",
-    "zh": "举起；筹集；提高"
+    "en": "certificate",
+    "zh": "证（明）书"
   },
   {
-    "en": "rapid",
-    "zh": "快速的"
+    "en": "qualification",
+    "zh": "资格"
   },
   {
-    "en": "reach",
-    "zh": "到达；伸手"
+    "en": "doctor",
+    "zh": "博士"
   },
   {
-    "en": "reaction",
-    "zh": "反应"
+    "en": "post doctor",
+    "zh": "博士后"
   },
   {
-    "en": "read",
-    "zh": "读"
+    "en": "undergraduate student",
+    "zh": "本科生"
   },
   {
-    "en": "reading",
-    "zh": "阅读"
+    "en": "graduate",
+    "zh": "大学毕业生；毕业"
   },
   {
-    "en": "ready",
-    "zh": "准备好的"
+    "en": "faculty",
+    "zh": "全体教员"
   },
   {
-    "en": "real",
-    "zh": "真实的"
+    "en": "literature",
+    "zh": "文学"
   },
   {
-    "en": "realize",
-    "zh": "意识到；实现"
+    "en": "science",
+    "zh": "理科"
   },
   {
-    "en": "reason",
-    "zh": "原因；理智"
+    "en": "accounting",
+    "zh": "会计学"
   },
   {
-    "en": "reasoning",
-    "zh": "推理"
+    "en": "economics",
+    "zh": "经济学"
   },
   {
-    "en": "recall",
-    "zh": "回忆；召回"
+    "en": "finance",
+    "zh": "金融学"
   },
   {
-    "en": "receive",
-    "zh": "收到"
+    "en": "psychology",
+    "zh": "心理学"
   },
   {
-    "en": "recent",
-    "zh": "最近的"
+    "en": "history",
+    "zh": "历史学"
   },
   {
-    "en": "recognize",
-    "zh": "认出"
+    "en": "physics",
+    "zh": "物理学"
   },
   {
-    "en": "recommend",
-    "zh": "推荐"
+    "en": "gymnasium",
+    "zh": "体育馆"
   },
   {
-    "en": "record",
-    "zh": "记录"
+    "en": "auditorium",
+    "zh": "礼堂"
   },
   {
-    "en": "recover",
-    "zh": "恢复"
+    "en": "librarian",
+    "zh": "图书馆馆长；图书管理员"
   },
   {
-    "en": "reduce",
-    "zh": "减少"
+    "en": "reading room",
+    "zh": "阅览室"
   },
   {
-    "en": "reflect",
-    "zh": "反映；反思"
+    "en": "semester",
+    "zh": "学期"
   },
   {
-    "en": "refuse",
-    "zh": "拒绝"
+    "en": "quit school",
+    "zh": "退学"
   },
   {
-    "en": "regret",
-    "zh": "后悔"
+    "en": "drop out",
+    "zh": "辍学"
   },
   {
-    "en": "regular",
-    "zh": "规则的；定期的"
+    "en": "skip class",
+    "zh": "逃课"
   },
   {
-    "en": "reject",
-    "zh": "拒绝"
+    "en": "attendance",
+    "zh": "出勤率"
   },
   {
-    "en": "related",
-    "zh": "相关的"
+    "en": "participation",
+    "zh": "参与；参加"
   },
   {
-    "en": "relationship",
-    "zh": "关系"
+    "en": "cut a class",
+    "zh": "旷课"
   },
   {
-    "en": "relative",
-    "zh": "亲戚；相对的"
+    "en": "miss a class",
+    "zh": "缺课"
   },
   {
-    "en": "relax",
-    "zh": "放松"
+    "en": "take notes",
+    "zh": "做笔记"
   },
   {
-    "en": "remain",
-    "zh": "保持；剩余"
+    "en": "essay",
+    "zh": "散文；随笔"
   },
   {
-    "en": "remember",
-    "zh": "记得"
+    "en": "thesis",
+    "zh": "论文"
   },
   {
-    "en": "remind",
-    "zh": "提醒"
+    "en": "seminar",
+    "zh": "研讨课"
   },
   {
-    "en": "repeat",
-    "zh": "重复"
+    "en": "program",
+    "zh": "项目；课程"
   },
   {
-    "en": "reply",
-    "zh": "回复"
+    "en": "curriculum",
+    "zh": "课程"
   },
   {
-    "en": "report",
-    "zh": "报告"
+    "en": "presentation",
+    "zh": "演讲；演示"
   },
   {
-    "en": "represent",
-    "zh": "代表"
+    "en": "tuition",
+    "zh": "学费"
   },
   {
-    "en": "request",
-    "zh": "请求"
+    "en": "go over",
+    "zh": "温习；复习"
   },
   {
-    "en": "research",
-    "zh": "研究"
+    "en": "assignment",
+    "zh": "作业"
   },
   {
-    "en": "resource",
-    "zh": "资源"
+    "en": "turn/hand in",
+    "zh": "上交"
   },
   {
-    "en": "respect",
-    "zh": "尊重"
+    "en": "award",
+    "zh": "授予；奖品"
   },
   {
-    "en": "respond",
-    "zh": "回应"
+    "en": "scholarship",
+    "zh": "奖学金"
   },
   {
-    "en": "response",
-    "zh": "回应"
+    "en": "quiz",
+    "zh": "小测验"
   },
   {
-    "en": "rest",
-    "zh": "休息；剩余部分"
+    "en": "assessment",
+    "zh": "评估"
   },
   {
-    "en": "result",
-    "zh": "结果"
+    "en": "school year",
+    "zh": "学年"
   },
   {
-    "en": "return",
-    "zh": "返回；归还"
+    "en": "credit",
+    "zh": "学分"
   },
   {
-    "en": "review",
-    "zh": "复习；评论"
+    "en": "GPA",
+    "zh": "平均学分绩点"
   },
   {
-    "en": "revise",
-    "zh": "修订；复习"
+    "en": "evaluation",
+    "zh": "评估"
   },
   {
-    "en": "rich",
-    "zh": "富有的；丰富的"
+    "en": "accommodation",
+    "zh": "膳宿"
   },
   {
-    "en": "right",
-    "zh": "正确的；右边"
+    "en": "dormitory",
+    "zh": "（集体）宿舍"
   },
   {
-    "en": "rise",
-    "zh": "上升"
+    "en": "adapt to",
+    "zh": "适应"
   },
   {
-    "en": "risk",
-    "zh": "风险"
+    "en": "adjust",
+    "zh": "调整；适应"
   },
   {
-    "en": "role",
-    "zh": "角色；作用"
+    "en": "cafeteria",
+    "zh": "自助餐馆"
   },
   {
-    "en": "roll",
-    "zh": "滚动；卷"
+    "en": "community",
+    "zh": "社区；团体"
   },
   {
-    "en": "root",
-    "zh": "根；根源"
+    "en": "adolescent",
+    "zh": "青少年；青春期的"
   },
   {
-    "en": "route",
-    "zh": "路线"
+    "en": "peer",
+    "zh": "同龄人"
   },
   {
-    "en": "routine",
-    "zh": "常规；例行的"
+    "en": "amateur",
+    "zh": "业余爱好者；业余的"
   },
   {
-    "en": "rule",
-    "zh": "规则；统治"
+    "en": "communication",
+    "zh": "交流"
   },
   {
-    "en": "rush",
-    "zh": "冲；匆忙"
+    "en": "widespread",
+    "zh": "分布广的；普遍的"
   },
   {
-    "en": "safe",
-    "zh": "安全的"
+    "en": "definition",
+    "zh": "定义"
   },
   {
-    "en": "safely",
-    "zh": "安全地"
+    "en": "slang",
+    "zh": "俚语"
   },
   {
-    "en": "safety",
-    "zh": "安全"
+    "en": "dialect",
+    "zh": "方言"
   },
   {
-    "en": "sale",
-    "zh": "出售；促销"
+    "en": "accent",
+    "zh": "口音"
   },
   {
-    "en": "satisfy",
-    "zh": "满足"
+    "en": "vocabulary",
+    "zh": "词汇（量）"
   },
   {
-    "en": "save",
-    "zh": "拯救；节省"
+    "en": "fluent",
+    "zh": "流利的；流畅的"
   },
   {
-    "en": "say",
-    "zh": "说"
+    "en": "motivate",
+    "zh": "激励"
   },
   {
-    "en": "scene",
-    "zh": "场景"
+    "en": "stimulate",
+    "zh": "刺激；激励"
   },
   {
-    "en": "score",
-    "zh": "得分"
+    "en": "achievement",
+    "zh": "成就"
   },
   {
-    "en": "screen",
-    "zh": "屏幕"
+    "en": "kitchen",
+    "zh": "厨房"
   },
   {
-    "en": "search",
-    "zh": "搜索"
+    "en": "balcony",
+    "zh": "阳台"
   },
   {
-    "en": "section",
-    "zh": "部分；章节"
+    "en": "living room",
+    "zh": "客厅"
   },
   {
-    "en": "seek",
-    "zh": "寻找"
+    "en": "basement",
+    "zh": "地下室"
   },
   {
-    "en": "select",
-    "zh": "选择"
+    "en": "laundry",
+    "zh": "洗衣店"
   },
   {
-    "en": "sell",
-    "zh": "卖"
+    "en": "cupboard",
+    "zh": "橱柜"
   },
   {
-    "en": "send",
-    "zh": "发送"
+    "en": "heater",
+    "zh": "炉子；加热器"
   },
   {
-    "en": "senior",
-    "zh": "年长的；高三学生"
+    "en": "light bulb",
+    "zh": "电灯泡"
   },
   {
-    "en": "sense",
-    "zh": "感觉；意义"
+    "en": "air conditioner",
+    "zh": "空调"
   },
   {
-    "en": "sentence",
-    "zh": "句子"
+    "en": "install",
+    "zh": "安装"
   },
   {
-    "en": "serious",
-    "zh": "严肃的；严重的"
+    "en": "leak",
+    "zh": "漏水"
   },
   {
-    "en": "serve",
-    "zh": "服务；供应"
+    "en": "furnished",
+    "zh": "有家具的；配备家具的"
   },
   {
-    "en": "service",
-    "zh": "服务"
+    "en": "household expenses",
+    "zh": "家庭开支"
   },
   {
-    "en": "set",
-    "zh": "设置；一套"
+    "en": "keep down expenses",
+    "zh": "降低开支"
   },
   {
-    "en": "shake",
-    "zh": "摇动"
+    "en": "economical",
+    "zh": "经济的；节俭的"
   },
   {
-    "en": "share",
-    "zh": "分享；份额"
+    "en": "housework",
+    "zh": "家务活"
   },
   {
-    "en": "sheet",
-    "zh": "床单；表格"
+    "en": "in a mess",
+    "zh": "杂乱；一团糟"
   },
   {
-    "en": "shoulder",
-    "zh": "肩膀"
+    "en": "parcel",
+    "zh": "包裹"
   },
   {
-    "en": "show",
-    "zh": "展示；节目"
+    "en": "postal code",
+    "zh": "邮政编码"
   },
   {
-    "en": "shut",
-    "zh": "关闭"
+    "en": "department store",
+    "zh": "百货大楼"
   },
   {
-    "en": "sight",
-    "zh": "视力；景象"
+    "en": "mall",
+    "zh": "购物中心"
   },
   {
-    "en": "sign",
-    "zh": "标志；签名"
+    "en": "convenience store",
+    "zh": "便利店"
   },
   {
-    "en": "signal",
-    "zh": "信号"
+    "en": "chain store",
+    "zh": "连锁店"
   },
   {
-    "en": "silence",
-    "zh": "沉默"
+    "en": "grocery",
+    "zh": "杂货店"
   },
   {
-    "en": "silently",
-    "zh": "默默地"
+    "en": "receipt",
+    "zh": "收据"
   },
   {
-    "en": "similar",
-    "zh": "相似的"
+    "en": "catalog(ue)",
+    "zh": "商品目录"
   },
   {
-    "en": "simple",
-    "zh": "简单的"
+    "en": "brand",
+    "zh": "品牌"
   },
   {
-    "en": "sink",
-    "zh": "下沉；水槽"
+    "en": "bargain",
+    "zh": "便宜货；讨价还价"
   },
   {
-    "en": "sit",
-    "zh": "坐"
+    "en": "discount",
+    "zh": "折扣；打折"
   },
   {
-    "en": "situation",
-    "zh": "情况"
+    "en": "complaint",
+    "zh": "投诉"
   },
   {
-    "en": "size",
-    "zh": "尺寸"
+    "en": "customer",
+    "zh": "顾客"
   },
   {
-    "en": "skill",
-    "zh": "技能"
+    "en": "fast food",
+    "zh": "快餐"
   },
   {
-    "en": "skip",
-    "zh": "跳过"
+    "en": "order",
+    "zh": "点菜"
   },
   {
-    "en": "sky",
-    "zh": "天空"
+    "en": "dessert",
+    "zh": "甜点"
   },
   {
-    "en": "sleeping",
-    "zh": "睡眠的"
+    "en": "steak",
+    "zh": "牛排"
   },
   {
-    "en": "slow",
-    "zh": "慢的"
+    "en": "tip",
+    "zh": "小费"
   },
   {
-    "en": "slowly",
-    "zh": "缓慢地"
+    "en": "takeaway",
+    "zh": "外卖"
   },
   {
-    "en": "small",
-    "zh": "小的"
+    "en": "in season",
+    "zh": "应季的；处于旺季"
   },
   {
-    "en": "smell",
-    "zh": "闻；气味"
+    "en": "in stock",
+    "zh": "有现货"
   },
   {
-    "en": "social",
-    "zh": "社会的；社交的"
+    "en": "out of stock",
+    "zh": "没货"
   },
   {
-    "en": "soil",
-    "zh": "土壤"
+    "en": "sell out",
+    "zh": "售完"
   },
   {
-    "en": "solution",
-    "zh": "解决办法"
+    "en": "flight",
+    "zh": "航空公司；航班"
   },
   {
-    "en": "solve",
-    "zh": "解决"
+    "en": "airline",
+    "zh": "航线"
   },
   {
-    "en": "song",
-    "zh": "歌曲"
+    "en": "airport",
+    "zh": "机场"
   },
   {
-    "en": "sort",
-    "zh": "种类；分类"
+    "en": "airsick",
+    "zh": "晕机的"
   },
   {
-    "en": "sound",
-    "zh": "声音；听起来"
+    "en": "departure time",
+    "zh": "起飞时间"
   },
   {
-    "en": "source",
-    "zh": "来源"
+    "en": "board",
+    "zh": "登机"
   },
   {
-    "en": "space",
-    "zh": "空间；太空"
+    "en": "safety inspection",
+    "zh": "安检"
   },
   {
-    "en": "speak",
-    "zh": "说"
+    "en": "transfer",
+    "zh": "转车/机"
   },
   {
-    "en": "special",
-    "zh": "特别的"
+    "en": "booking office",
+    "zh": "订票处"
   },
   {
-    "en": "specific",
-    "zh": "具体的"
+    "en": "timetable",
+    "zh": "时间表；时刻表"
   },
   {
-    "en": "speech",
-    "zh": "演讲；言语"
+    "en": "behind schedule",
+    "zh": "晚点"
   },
   {
-    "en": "speed",
-    "zh": "速度"
+    "en": "non-stop train",
+    "zh": "直达火车"
   },
   {
-    "en": "spelling",
-    "zh": "拼写"
+    "en": "express train",
+    "zh": "快车"
   },
   {
-    "en": "spend",
-    "zh": "花费"
+    "en": "platform",
+    "zh": "站台"
   },
   {
-    "en": "spirit",
-    "zh": "精神"
+    "en": "one-way ticket",
+    "zh": "单程票"
   },
   {
-    "en": "split",
-    "zh": "分开；分裂"
+    "en": "return/round-trip ticket",
+    "zh": "往返票"
   },
   {
-    "en": "sport",
-    "zh": "运动"
+    "en": "see sb. off",
+    "zh": "为某人送行"
   },
   {
-    "en": "spot",
-    "zh": "地点；发现"
+    "en": "give sb. a ride",
+    "zh": "让某人搭车"
   },
   {
-    "en": "spread",
-    "zh": "传播"
+    "en": "transportation",
+    "zh": "运输"
   },
   {
-    "en": "stable",
-    "zh": "稳定的"
+    "en": "rush hour",
+    "zh": "高峰时间"
   },
   {
-    "en": "stage",
-    "zh": "舞台；阶段"
+    "en": "traffic jam",
+    "zh": "交通拥挤；塞车"
   },
   {
-    "en": "stand",
-    "zh": "站立；忍受"
+    "en": "break the traffic rules",
+    "zh": "违反交通规则"
   },
   {
-    "en": "standard",
-    "zh": "标准"
+    "en": "speeding",
+    "zh": "超速"
   },
   {
-    "en": "start",
-    "zh": "开始"
+    "en": "run a red light/jump the light",
+    "zh": "闯红灯"
   },
   {
-    "en": "state",
-    "zh": "状态；州；陈述"
-  },
-  {
-    "en": "stay",
-    "zh": "停留"
-  },
-  {
-    "en": "step",
-    "zh": "步骤；台阶"
-  },
-  {
-    "en": "stick",
-    "zh": "粘；棍子"
-  },
-  {
-    "en": "stop",
-    "zh": "停止"
-  },
-  {
-    "en": "store",
-    "zh": "商店；储存"
-  },
-  {
-    "en": "straight",
-    "zh": "直的；直接地"
-  },
-  {
-    "en": "strange",
-    "zh": "奇怪的"
-  },
-  {
-    "en": "strategy",
-    "zh": "策略"
-  },
-  {
-    "en": "strength",
-    "zh": "力量"
-  },
-  {
-    "en": "stress",
-    "zh": "压力；强调"
-  },
-  {
-    "en": "strict",
-    "zh": "严格的"
-  },
-  {
-    "en": "strong",
-    "zh": "强壮的"
-  },
-  {
-    "en": "struggle",
-    "zh": "挣扎；奋斗"
-  },
-  {
-    "en": "study",
-    "zh": "学习；研究"
-  },
-  {
-    "en": "style",
-    "zh": "风格"
-  },
-  {
-    "en": "subject",
-    "zh": "科目；主题"
-  },
-  {
-    "en": "success",
-    "zh": "成功"
-  },
-  {
-    "en": "suggest",
-    "zh": "建议；表明"
-  },
-  {
-    "en": "suit",
-    "zh": "适合；套装"
-  },
-  {
-    "en": "summary",
-    "zh": "摘要"
-  },
-  {
-    "en": "supply",
-    "zh": "供应"
-  },
-  {
-    "en": "support",
-    "zh": "支持"
-  },
-  {
-    "en": "surface",
-    "zh": "表面"
-  },
-  {
-    "en": "surprise",
-    "zh": "惊讶"
-  },
-  {
-    "en": "survey",
-    "zh": "调查"
-  },
-  {
-    "en": "switch",
-    "zh": "转换；开关"
-  },
-  {
-    "en": "symbol",
-    "zh": "象征；符号"
-  },
-  {
-    "en": "system",
-    "zh": "系统"
-  },
-  {
-    "en": "tailor",
-    "zh": "裁缝；量身定做"
-  },
-  {
-    "en": "talent",
-    "zh": "天赋；人才"
-  },
-  {
-    "en": "talk",
-    "zh": "谈话"
-  },
-  {
-    "en": "target",
-    "zh": "目标"
-  },
-  {
-    "en": "task",
-    "zh": "任务"
-  },
-  {
-    "en": "taste",
-    "zh": "品尝；味道"
-  },
-  {
-    "en": "teach",
-    "zh": "教"
-  },
-  {
-    "en": "team",
-    "zh": "团队"
-  },
-  {
-    "en": "tear",
-    "zh": "眼泪；撕"
-  },
-  {
-    "en": "technology",
-    "zh": "技术"
-  },
-  {
-    "en": "test",
-    "zh": "测试"
-  },
-  {
-    "en": "text",
-    "zh": "文本；发短信"
-  },
-  {
-    "en": "thank",
-    "zh": "感谢"
-  },
-  {
-    "en": "theme",
-    "zh": "主题"
-  },
-  {
-    "en": "thick",
-    "zh": "厚的"
-  },
-  {
-    "en": "thin",
-    "zh": "薄的；瘦的"
-  },
-  {
-    "en": "think",
-    "zh": "思考"
-  },
-  {
-    "en": "thought",
-    "zh": "想法"
-  },
-  {
-    "en": "throw",
-    "zh": "扔"
-  },
-  {
-    "en": "tidy",
-    "zh": "整洁的；整理"
-  },
-  {
-    "en": "tie",
-    "zh": "领带；系"
-  },
-  {
-    "en": "tiny",
-    "zh": "极小的"
-  },
-  {
-    "en": "tired",
-    "zh": "疲倦的"
-  },
-  {
-    "en": "title",
-    "zh": "标题"
-  },
-  {
-    "en": "tool",
-    "zh": "工具"
-  },
-  {
-    "en": "topic",
-    "zh": "话题"
-  },
-  {
-    "en": "touch",
-    "zh": "触摸；感动"
-  },
-  {
-    "en": "tour",
-    "zh": "旅行"
-  },
-  {
-    "en": "trade",
-    "zh": "贸易"
-  },
-  {
-    "en": "tradition",
-    "zh": "传统"
-  },
-  {
-    "en": "train",
-    "zh": "训练；火车"
-  },
-  {
-    "en": "training",
-    "zh": "训练"
-  },
-  {
-    "en": "translate",
-    "zh": "翻译"
-  },
-  {
-    "en": "travel",
-    "zh": "旅行"
-  },
-  {
-    "en": "treat",
-    "zh": "对待；治疗"
+    "en": "park a car",
+    "zh": "停车"
   },
   {
     "en": "trip",
     "zh": "旅行"
   },
   {
-    "en": "trouble",
-    "zh": "麻烦"
+    "en": "tourist",
+    "zh": "游客"
   },
   {
-    "en": "trust",
-    "zh": "信任"
+    "en": "sightseeing",
+    "zh": "观光；游览"
   },
   {
-    "en": "truth",
-    "zh": "真相"
+    "en": "landscape",
+    "zh": "风景"
   },
   {
-    "en": "try",
-    "zh": "尝试"
+    "en": "historic spots",
+    "zh": "历史名胜"
   },
   {
-    "en": "turn",
-    "zh": "转动；轮到"
+    "en": "check in",
+    "zh": "住宿登记；（机场）值机"
   },
   {
-    "en": "type",
-    "zh": "类型；打字"
+    "en": "check out",
+    "zh": "结账离开"
   },
   {
-    "en": "typical",
-    "zh": "典型的"
+    "en": "behavior",
+    "zh": "行为"
   },
   {
-    "en": "understand",
-    "zh": "理解"
+    "en": "ceremony",
+    "zh": "典礼；仪式；礼节"
   },
   {
-    "en": "unique",
-    "zh": "独特的"
+    "en": "communicate",
+    "zh": "交流"
   },
   {
-    "en": "urge",
-    "zh": "敦促；冲动"
+    "en": "cross-cultural communication",
+    "zh": "跨文化交流"
   },
   {
-    "en": "useful",
-    "zh": "有用的"
+    "en": "good-mannered",
+    "zh": "有礼貌的"
   },
   {
-    "en": "useless",
-    "zh": "无用的"
+    "en": "ill-mannered",
+    "zh": "无教养的"
   },
   {
-    "en": "usual",
-    "zh": "通常的"
+    "en": "interaction",
+    "zh": "互动"
   },
   {
-    "en": "vacation",
-    "zh": "假期"
+    "en": "national identity and value",
+    "zh": "民族特性和价值观"
   },
   {
-    "en": "value",
-    "zh": "价值；重视"
+    "en": "taboo",
+    "zh": "禁忌"
   },
   {
-    "en": "various",
-    "zh": "各种各样的"
+    "en": "offensive",
+    "zh": "冒犯的；无礼的"
+  },
+  {
+    "en": "custom",
+    "zh": "风俗"
+  },
+  {
+    "en": "practice",
+    "zh": "惯例"
+  },
+  {
+    "en": "tradition",
+    "zh": "传统"
+  },
+  {
+    "en": "proper conduct",
+    "zh": "得体的举止"
+  },
+  {
+    "en": "share a common interest",
+    "zh": "有共同的兴趣爱好"
+  },
+  {
+    "en": "establish a relationship",
+    "zh": "建立关系"
+  },
+  {
+    "en": "engagement",
+    "zh": "订婚"
+  },
+  {
+    "en": "wedding ceremony",
+    "zh": "婚礼"
+  },
+  {
+    "en": "bride",
+    "zh": "新娘"
+  },
+  {
+    "en": "groom",
+    "zh": "新郎"
+  },
+  {
+    "en": "couple",
+    "zh": "夫妇"
+  },
+  {
+    "en": "costume",
+    "zh": "服饰"
+  },
+  {
+    "en": "decorate",
+    "zh": "装饰"
+  },
+  {
+    "en": "astronomy",
+    "zh": "天文学"
+  },
+  {
+    "en": "atmosphere",
+    "zh": "空气；大气"
+  },
+  {
+    "en": "outer atmosphere",
+    "zh": "外层大气"
+  },
+  {
+    "en": "universe",
+    "zh": "宇宙"
+  },
+  {
+    "en": "cosmos",
+    "zh": "宇宙"
+  },
+  {
+    "en": "cosmic",
+    "zh": "宇宙的"
+  },
+  {
+    "en": "galaxy",
+    "zh": "银河系"
+  },
+  {
+    "en": "planet",
+    "zh": "行星"
+  },
+  {
+    "en": "orbit",
+    "zh": "轨道"
+  },
+  {
+    "en": "solar system",
+    "zh": "太阳系"
+  },
+  {
+    "en": "light year",
+    "zh": "光年"
+  },
+  {
+    "en": "phenomenon",
+    "zh": "现象"
+  },
+  {
+    "en": "twinkle",
+    "zh": "闪烁；闪亮"
+  },
+  {
+    "en": "gravity",
+    "zh": "重力；万有引力"
+  },
+  {
+    "en": "geography",
+    "zh": "地理学"
+  },
+  {
+    "en": "equator",
+    "zh": "赤道"
+  },
+  {
+    "en": "tropical",
+    "zh": "热带的"
+  },
+  {
+    "en": "horizon",
+    "zh": "地平线"
+  },
+  {
+    "en": "cliff",
+    "zh": "悬崖"
+  },
+  {
+    "en": "canal",
+    "zh": "运河；沟渠"
+  },
+  {
+    "en": "explore",
+    "zh": "考察；探索"
+  },
+  {
+    "en": "ecology",
+    "zh": "生态学"
+  },
+  {
+    "en": "resource",
+    "zh": "资源（常用复数）"
+  },
+  {
+    "en": "creature",
+    "zh": "生物"
+  },
+  {
+    "en": "species",
+    "zh": "种；类"
+  },
+  {
+    "en": "fossil",
+    "zh": "化石"
+  },
+  {
+    "en": "fossil fuel",
+    "zh": "矿物燃料"
+  },
+  {
+    "en": "marine",
+    "zh": "海（洋）的"
+  },
+  {
+    "en": "mammal",
+    "zh": "哺乳动物"
+  },
+  {
+    "en": "extinct",
+    "zh": "灭绝的；绝种的"
+  },
+  {
+    "en": "nest",
+    "zh": "巢"
+  },
+  {
+    "en": "insect",
+    "zh": "昆虫"
+  },
+  {
+    "en": "gene",
+    "zh": "基因"
+  },
+  {
+    "en": "genetics",
+    "zh": "遗传学"
+  },
+  {
+    "en": "genetic engineering",
+    "zh": "基因工程"
+  },
+  {
+    "en": "inherit",
+    "zh": "继承；遗传"
+  },
+  {
+    "en": "ancestor",
+    "zh": "祖先"
+  },
+  {
+    "en": "evolve",
+    "zh": "（使）演变；（使）进化"
+  },
+  {
+    "en": "evolution",
+    "zh": "演变；进化"
+  },
+  {
+    "en": "originate",
+    "zh": "起源于"
+  },
+  {
+    "en": "habitat",
+    "zh": "生活环境；栖息地"
+  },
+  {
+    "en": "pollute",
+    "zh": "污染"
+  },
+  {
+    "en": "pollutant",
+    "zh": "污染物"
+  },
+  {
+    "en": "emission",
+    "zh": "排放物"
+  },
+  {
+    "en": "greenhouse",
+    "zh": "温室；暖房"
+  },
+  {
+    "en": "environment",
+    "zh": "环境；外界"
+  },
+  {
+    "en": "environmentally-friendly resources",
+    "zh": "环保资源"
+  },
+  {
+    "en": "energy crisis",
+    "zh": "能源危机"
+  },
+  {
+    "en": "non-renewable resources",
+    "zh": "不可再生资源"
+  },
+  {
+    "en": "sustainable development",
+    "zh": "可持续发展"
+  },
+  {
+    "en": "ozone",
+    "zh": "臭氧"
+  },
+  {
+    "en": "exhaust gas",
+    "zh": "废气"
+  },
+  {
+    "en": "acid",
+    "zh": "酸；酸的"
+  },
+  {
+    "en": "recycle",
+    "zh": "回收利用"
+  },
+  {
+    "en": "rainfall",
+    "zh": "降雨量"
+  },
+  {
+    "en": "carbon",
+    "zh": "碳"
+  },
+  {
+    "en": "dioxide",
+    "zh": "二氧化物"
+  },
+  {
+    "en": "carbon dioxide",
+    "zh": "二氧化碳"
+  },
+  {
+    "en": "catastrophe",
+    "zh": "大灾难"
+  },
+  {
+    "en": "tragedy",
+    "zh": "灾难；悲剧"
+  },
+  {
+    "en": "disaster",
+    "zh": "灾难"
+  },
+  {
+    "en": "disastrous",
+    "zh": "灾难性的"
+  },
+  {
+    "en": "accidental",
+    "zh": "意外的"
+  },
+  {
+    "en": "misfortune",
+    "zh": "不幸"
+  },
+  {
+    "en": "crisis",
+    "zh": "危机"
+  },
+  {
+    "en": "collapse",
+    "zh": "倒坍；崩溃"
+  },
+  {
+    "en": "destructive",
+    "zh": "破坏的；毁灭的"
+  },
+  {
+    "en": "hurricane",
+    "zh": "飓风"
+  },
+  {
+    "en": "typhoon",
+    "zh": "台风"
+  },
+  {
+    "en": "volcano",
+    "zh": "火山"
+  },
+  {
+    "en": "erupt",
+    "zh": "爆发"
+  },
+  {
+    "en": "earthquake",
+    "zh": "地震"
+  },
+  {
+    "en": "drought",
+    "zh": "干旱；旱灾"
+  },
+  {
+    "en": "cyber",
+    "zh": "网络（有关）的"
+  },
+  {
+    "en": "telecommunication",
+    "zh": "电讯"
+  },
+  {
+    "en": "network",
+    "zh": "网络"
+  },
+  {
+    "en": "website",
+    "zh": "网站"
+  },
+  {
+    "en": "blog",
+    "zh": "博客"
+  },
+  {
+    "en": "access",
+    "zh": "接近；进入"
+  },
+  {
+    "en": "profile",
+    "zh": "概况；简介"
+  },
+  {
+    "en": "database",
+    "zh": "数据库"
+  },
+  {
+    "en": "digital",
+    "zh": "数字的；数码的"
+  },
+  {
+    "en": "keyboard",
+    "zh": "键盘"
+  },
+  {
+    "en": "hardware",
+    "zh": "硬件"
+  },
+  {
+    "en": "software",
+    "zh": "软件"
+  },
+  {
+    "en": "application",
+    "zh": "应用程序"
+  },
+  {
+    "en": "programmer",
+    "zh": "电脑程序员"
+  },
+  {
+    "en": "surf",
+    "zh": "冲浪；上网浏览信息"
+  },
+  {
+    "en": "surf the Internet",
+    "zh": "网上冲浪"
+  },
+  {
+    "en": "chat room",
+    "zh": "聊天室"
+  },
+  {
+    "en": "online",
+    "zh": "联机的；在线的"
+  },
+  {
+    "en": "online shopping",
+    "zh": "网上购物"
+  },
+  {
+    "en": "click",
+    "zh": "点击"
+  },
+  {
+    "en": "document",
+    "zh": "文件；记载"
+  },
+  {
+    "en": "scan",
+    "zh": "扫描；浏览"
+  },
+  {
+    "en": "hacker",
+    "zh": "黑客"
+  },
+  {
+    "en": "hack into",
+    "zh": "（黑客）入侵"
+  },
+  {
+    "en": "virus",
+    "zh": "病毒"
+  },
+  {
+    "en": "computer virus",
+    "zh": "计算机病毒"
+  },
+  {
+    "en": "wireless",
+    "zh": "无线的"
+  },
+  {
+    "en": "media",
+    "zh": "媒介；媒体（单数：medium）"
+  },
+  {
+    "en": "mass media",
+    "zh": "大众媒体"
+  },
+  {
+    "en": "spread knowledge",
+    "zh": "传播知识"
   },
   {
     "en": "video",
-    "zh": "视频"
+    "zh": "录像（的）"
   },
   {
-    "en": "view",
-    "zh": "观点；景色"
+    "en": "display",
+    "zh": "陈列；显示"
   },
   {
-    "en": "visit",
-    "zh": "参观"
+    "en": "studio",
+    "zh": "录音室；工作室"
+  },
+  {
+    "en": "screen",
+    "zh": "屏幕；放映（电影）"
+  },
+  {
+    "en": "rumo(u)r",
+    "zh": "传闻；谣言"
+  },
+  {
+    "en": "release",
+    "zh": "发布"
+  },
+  {
+    "en": "journalist",
+    "zh": "新闻工作者"
+  },
+  {
+    "en": "column",
+    "zh": "专栏（文章）"
+  },
+  {
+    "en": "feature",
+    "zh": "特写；突出；以……为特色"
+  },
+  {
+    "en": "headline",
+    "zh": "大字标题；新闻提要"
+  },
+  {
+    "en": "channel",
+    "zh": "频道"
+  },
+  {
+    "en": "download",
+    "zh": "下载"
+  },
+  {
+    "en": "text message",
+    "zh": "短信"
+  },
+  {
+    "en": "mobile",
+    "zh": "移动的；移动电话"
+  },
+  {
+    "en": "publisher",
+    "zh": "出版商"
+  },
+  {
+    "en": "editor",
+    "zh": "编辑"
+  },
+  {
+    "en": "editorial",
+    "zh": "编辑的；社论"
+  },
+  {
+    "en": "edition",
+    "zh": "版；版本"
+  },
+  {
+    "en": "version",
+    "zh": "版本"
+  },
+  {
+    "en": "electronic version",
+    "zh": "电子版"
+  },
+  {
+    "en": "laser",
+    "zh": "激光"
+  },
+  {
+    "en": "fibre/fiber",
+    "zh": "纤维（物质）"
+  },
+  {
+    "en": "nuclear",
+    "zh": "核能的"
+  },
+  {
+    "en": "radioactive",
+    "zh": "放射性的"
+  },
+  {
+    "en": "update",
+    "zh": "更新；使现代化"
+  },
+  {
+    "en": "high-tech product",
+    "zh": "高科技产品"
+  },
+  {
+    "en": "automatic",
+    "zh": "自动的"
+  },
+  {
+    "en": "mechanical",
+    "zh": "机械的"
+  },
+  {
+    "en": "innovation",
+    "zh": "创新"
+  },
+  {
+    "en": "sample",
+    "zh": "样品；抽样"
+  },
+  {
+    "en": "statistic",
+    "zh": "统计资料；统计学（statistics）"
+  },
+  {
+    "en": "graph",
+    "zh": "图表"
+  },
+  {
+    "en": "shuttle",
+    "zh": "航天飞机；穿梭般来回"
+  },
+  {
+    "en": "launch",
+    "zh": "推出（产品）；发射"
+  },
+  {
+    "en": "satellite",
+    "zh": "卫星"
+  },
+  {
+    "en": "telescope",
+    "zh": "望远镜"
+  },
+  {
+    "en": "cable",
+    "zh": "电缆；电报"
   },
   {
     "en": "visual",
-    "zh": "视觉的"
+    "zh": "看得见的"
   },
   {
-    "en": "voice",
-    "zh": "声音"
+    "en": "electrical",
+    "zh": "电的"
   },
   {
-    "en": "volunteer",
-    "zh": "志愿者"
+    "en": "symptom",
+    "zh": "症状"
   },
   {
-    "en": "wait",
-    "zh": "等待"
+    "en": "feel dizzy",
+    "zh": "头晕"
   },
   {
-    "en": "wake",
-    "zh": "醒来"
+    "en": "fever",
+    "zh": "发烧"
   },
   {
-    "en": "walk",
-    "zh": "走路"
+    "en": "take temperature",
+    "zh": "量体温"
   },
   {
-    "en": "warm",
-    "zh": "温暖的"
+    "en": "have a cough",
+    "zh": "咳嗽"
   },
   {
-    "en": "warning",
-    "zh": "警告"
+    "en": "have a stomachache",
+    "zh": "肚子痛；胃痛"
   },
   {
-    "en": "wash",
-    "zh": "洗"
+    "en": "toothache",
+    "zh": "牙疼"
   },
   {
-    "en": "waste",
-    "zh": "浪费；废物"
+    "en": "dentist",
+    "zh": "牙医"
   },
   {
-    "en": "watch",
-    "zh": "观看；手表"
+    "en": "have a sore throat",
+    "zh": "嗓子痛"
   },
   {
-    "en": "wave",
-    "zh": "波浪；挥手"
+    "en": "runny nose",
+    "zh": "流鼻涕"
   },
   {
-    "en": "weak",
-    "zh": "虚弱的"
+    "en": "sneeze",
+    "zh": "打喷嚏"
   },
   {
-    "en": "wear",
-    "zh": "穿；磨损"
+    "en": "have a stuffed nose",
+    "zh": "鼻子不通"
   },
   {
-    "en": "weight",
-    "zh": "重量"
+    "en": "feel chilly",
+    "zh": "觉得冷"
   },
   {
-    "en": "welcome",
-    "zh": "欢迎"
+    "en": "have/catch a cold",
+    "zh": "得感冒"
   },
   {
-    "en": "wet",
-    "zh": "湿的"
+    "en": "flu",
+    "zh": "流感"
   },
   {
-    "en": "wide",
-    "zh": "宽的"
+    "en": "allergy",
+    "zh": "过敏"
   },
   {
-    "en": "widely",
-    "zh": "广泛地"
+    "en": "allergic",
+    "zh": "过敏的"
   },
   {
-    "en": "win",
-    "zh": "赢"
+    "en": "disorder",
+    "zh": "混乱；失调"
   },
   {
-    "en": "wind",
-    "zh": "风"
+    "en": "cancer",
+    "zh": "癌"
   },
   {
-    "en": "wise",
+    "en": "high blood pressure",
+    "zh": "高血压"
+  },
+  {
+    "en": "take one's blood pressure",
+    "zh": "量血压"
+  },
+  {
+    "en": "dizzy",
+    "zh": "头晕目眩的"
+  },
+  {
+    "en": "epidemic",
+    "zh": "流行病"
+  },
+  {
+    "en": "antibiotic",
+    "zh": "抗生素"
+  },
+  {
+    "en": "bacteria",
+    "zh": "细菌（单数：bacterium）"
+  },
+  {
+    "en": "infectious",
+    "zh": "传染的"
+  },
+  {
+    "en": "capsule",
+    "zh": "胶囊"
+  },
+  {
+    "en": "pill",
+    "zh": "药片"
+  },
+  {
+    "en": "tablet",
+    "zh": "药片"
+  },
+  {
+    "en": "ambulance",
+    "zh": "救护车"
+  },
+  {
+    "en": "emergency",
+    "zh": "紧急情况"
+  },
+  {
+    "en": "emergency room",
+    "zh": "急诊室"
+  },
+  {
+    "en": "clinic",
+    "zh": "诊所"
+  },
+  {
+    "en": "physician",
+    "zh": "内科医师"
+  },
+  {
+    "en": "surgeon",
+    "zh": "外科医生"
+  },
+  {
+    "en": "surgery",
+    "zh": "外科手术"
+  },
+  {
+    "en": "operation",
+    "zh": "手术"
+  },
+  {
+    "en": "bandage",
+    "zh": "绷带"
+  },
+  {
+    "en": "make an appointment",
+    "zh": "预约"
+  },
+  {
+    "en": "diagnose",
+    "zh": "诊断"
+  },
+  {
+    "en": "treat",
+    "zh": "治疗"
+  },
+  {
+    "en": "treat disease",
+    "zh": "治病"
+  },
+  {
+    "en": "cure",
+    "zh": "治愈"
+  },
+  {
+    "en": "injection",
+    "zh": "注射；注入"
+  },
+  {
+    "en": "take an injection",
+    "zh": "打针"
+  },
+  {
+    "en": "vaccinate",
+    "zh": "注射疫苗"
+  },
+  {
+    "en": "physical exercise",
+    "zh": "锻炼身体"
+  },
+  {
+    "en": "muscle",
+    "zh": "肌肉；力量"
+  },
+  {
+    "en": "tissue",
+    "zh": "组织"
+  },
+  {
+    "en": "lung",
+    "zh": "肺"
+  },
+  {
+    "en": "kidney",
+    "zh": "肾"
+  },
+  {
+    "en": "appetite",
+    "zh": "胃口；欲望"
+  },
+  {
+    "en": "psychological",
+    "zh": "心理（学）的"
+  },
+  {
+    "en": "spiritual",
+    "zh": "精神（上）的"
+  },
+  {
+    "en": "terror",
+    "zh": "恐怖"
+  },
+  {
+    "en": "instinct",
+    "zh": "本能"
+  },
+  {
+    "en": "potential",
+    "zh": "潜在的；潜力"
+  },
+  {
+    "en": "conscious",
+    "zh": "意识到的"
+  },
+  {
+    "en": "rational",
+    "zh": "理性的"
+  },
+  {
+    "en": "sensible",
     "zh": "明智的"
   },
   {
-    "en": "wish",
-    "zh": "希望"
+    "en": "sensitive",
+    "zh": "敏感的"
   },
   {
-    "en": "worth",
-    "zh": "值得"
+    "en": "easygoing",
+    "zh": "随和的；温和宽容的"
   },
   {
-    "en": "write",
-    "zh": "写"
+    "en": "enthusiastic",
+    "zh": "充满热情的"
   },
   {
-    "en": "wrong",
-    "zh": "错误的"
+    "en": "optimistic",
+    "zh": "乐观的"
+  },
+  {
+    "en": "pessimistic",
+    "zh": "悲观的"
+  },
+  {
+    "en": "responsible",
+    "zh": "负责的"
+  },
+  {
+    "en": "selfish",
+    "zh": "自私的"
+  },
+  {
+    "en": "tolerant",
+    "zh": "宽容的"
+  },
+  {
+    "en": "frank",
+    "zh": "直率的；真诚的"
+  },
+  {
+    "en": "generous",
+    "zh": "慷慨的"
+  },
+  {
+    "en": "humble",
+    "zh": "谦卑的；恭顺的"
+  },
+  {
+    "en": "humorous",
+    "zh": "幽默的"
+  },
+  {
+    "en": "bad-tempered",
+    "zh": "脾气暴躁的"
+  },
+  {
+    "en": "a strange personality",
+    "zh": "个性古怪"
+  },
+  {
+    "en": "a very bad temper",
+    "zh": "脾气很不好"
+  },
+  {
+    "en": "emotional problem",
+    "zh": "情绪问题"
+  },
+  {
+    "en": "in a bad mood",
+    "zh": "情绪糟糕"
+  },
+  {
+    "en": "lose one's temper",
+    "zh": "发脾气"
+  },
+  {
+    "en": "diet",
+    "zh": "日常饮食；节食"
+  },
+  {
+    "en": "alcohol",
+    "zh": "酒精"
+  },
+  {
+    "en": "vitamin",
+    "zh": "维生素"
+  },
+  {
+    "en": "protein",
+    "zh": "蛋白质"
+  },
+  {
+    "en": "fat",
+    "zh": "脂肪"
+  },
+  {
+    "en": "beverage",
+    "zh": "饮料"
+  },
+  {
+    "en": "biscuit",
+    "zh": "饼干"
+  },
+  {
+    "en": "nutrient",
+    "zh": "营养物"
+  },
+  {
+    "en": "calorie",
+    "zh": "（热量单位）卡路里"
+  },
+  {
+    "en": "component",
+    "zh": "成分"
+  },
+  {
+    "en": "intake",
+    "zh": "吸收；吸入"
   }
 ]

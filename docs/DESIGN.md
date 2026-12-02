@@ -9,7 +9,7 @@
 | `index.html` | 完整单页应用，全部 CSS/JS 内嵌，词库内嵌在 `<script type="application/json" id="word-data">` |
 | `server.js` | 本地静态页 + `/api/tts`（node-edge-tts），与 english-dictation 同构 |
 | `package.json` `start.bat` `.gitignore` `README.md` | 同 english-dictation 的启动方式，端口 8768 |
-| `data/words.json` | 测试词库（english-dictation 的 686 词，与内嵌一致） |
+| `data/words.json` | 整理后的朗读词库（445 个源词条，与内嵌一致） |
 
 不做 APK。浏览器无法直连 Edge TTS（实测 WebSocket 握手被拒），所以保留 `server.js`；DeepSeek 和音频模型由浏览器直接请求（实测 DashScope、DeepSeek、OhMyGPT、OpenRouter、Gemini 的 CORS 预检都放行）。
 
@@ -127,7 +127,7 @@
 
 ## 10. 词库
 
-内置 686 词用于测试。页面提供“导入词库 JSON”：接受 `[{ "en": "...", "zh": "..." }]` 或 `["word", …]`，校验后存本地并替换内置词库；可恢复内置。
+内置词库包含 445 个源词条，当前出题使用其中符合单词格式的 332 个词条。页面提供“导入词库 JSON”：接受 `[{ "en": "...", "zh": "..." }]` 或 `["word", …]`，校验后存本地并替换内置词库；可恢复内置。
 
 ## 11. 自测
 
