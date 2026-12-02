@@ -32,7 +32,8 @@
     main { width: min(1120px, calc(100% - 40px)); margin: clamp(24px, 5vw, 64px) auto; }
     h1, h2, p { margin: 0; }
     h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; letter-spacing: .05em; }
-    header > p { margin-top: 10px; color: var(--muted); }
+    .practice-setup { margin-top: 22px; }
+    .practice-setup > p { margin-top: 10px; color: var(--muted); }
     .mock-banner { color: var(--mid) !important; font-weight: 700; }
     button {
       cursor: pointer;
@@ -42,7 +43,7 @@
       font: inherit;
       font-weight: 700;
     }
-    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #3979a5; outline-offset: 3px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #3979a5; outline-offset: 3px; }
     button:disabled { cursor: default; opacity: .65; }
     .primary { color: var(--paper); background: var(--teal); }
     .primary:hover { background: #0e4e47; }
@@ -52,19 +53,21 @@
     kbd { font: inherit; font-size: .75em; opacity: .8; margin-inline-start: .5em; }
     [hidden] { display: none !important; }
     .settings { margin-top: 18px; padding: 0; }
-    .settings details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
-    .settings summary { cursor: pointer; font-weight: 700; }
-    .field-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
-    .field-row input[type=password], .field-row input[type=text], .field-row input[type=url] {
-      min-width: 0; width: min(100%, 260px); padding: 8px 10px; border: 1px solid #9bb5ba; border-radius: 7px; font: inherit;
+    .settings details { flex: 1 1 120px; min-width: 0; }
+    .settings summary {
+      width: fit-content; padding: 9px 16px; cursor: pointer; font-weight: 700;
+      background: var(--paper); border: 1px solid #9bb5ba; border-radius: 7px;
     }
-    .field-row input[type=url] { width: min(100%, 420px); }
+    .settings summary:hover { background: #eff6f7; }
+    #save-settings { margin-top: 10px; }
+    .settings-panel { margin-top: 10px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .field-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+    .settings > .field-row { align-items: flex-start; }
     .field-row input[type=number] { width: 4.5em; padding: 8px; border: 1px solid #9bb5ba; border-radius: 7px; font: inherit; }
     .check-label { display: inline-flex; align-items: center; gap: 6px; }
     .check-label input { width: 16px; height: 16px; margin: 0; accent-color: var(--teal); }
     .hint { margin-top: 7px; font-size: .875rem; color: var(--muted); }
     .hint.error, .status.error { color: var(--error); }
-    .env-hint { color: var(--good); }
     .workspace {
       display: grid;
       grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
@@ -103,7 +106,7 @@
     .w.scored { cursor: pointer; }
     .w.pending { color: #8aa3ab; }
     .w.failed { color: #8aa3ab; text-decoration: line-through dotted; }
-    .w.missed { text-decoration: line-through; }
+    .w.missed { background: #eee; color: #595959; text-decoration: line-through; }
     .sent-score.good { color: var(--good); } .sent-score.mid { color: var(--mid); } .sent-score.bad { color: var(--error); }
     .word-detail { min-height: 1.4em; margin-top: 6px; font-size: .9rem; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
@@ -116,7 +119,7 @@
     .segments li { padding: 4px 0; border-top: 1px dashed var(--line); }
     .segments .heard { display: block; font-family: var(--sentence-font); color: var(--ink); }
     .segments .failed { color: var(--error); }
-    .corrections { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .corrections { margin: 14px 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
     .corrections h2, .history h2 { font-size: 1.125rem; }
     .corrections ol { margin: 8px 0 0; padding: 0; list-style: none; }
     .corrections li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 8px 10px; border: 1px solid transparent; border-top-color: var(--line); }
@@ -131,16 +134,24 @@
     .stat-label { font-size: .85rem; }
     .stat-value { display: block; color: var(--teal); font-size: 1.8rem; line-height: 1.35; }
     .stat-detail { font-size: .75rem; }
-    .coverage { grid-column: 1 / -1; padding-top: 3px; }
-    .coverage-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-    .coverage-value { color: var(--teal); }
-    .coverage-track { display: block; width: 100%; height: 8px; margin: 7px 0 4px; accent-color: var(--teal); }
     .weak-head { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
     .history p { margin-top: 8px; font-size: .9rem; color: var(--muted); }
     #storage-status { color: var(--error); }
     .history ol { max-height: 460px; overflow-y: auto; list-style: none; padding: 0 8px 0 0; margin: 8px 0 0; }
     .history ol:empty { display: none; }
     .history li { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; font-size: .9rem; }
+    .word-play:active { transform: scale(.93); }
+    .word-play[aria-busy=true] { background: #e1f5f1; border-color: var(--teal); }
+    .word-play-icon { display: inline-block; }
+    .word-play[aria-busy=true] .word-play-icon {
+      animation: word-play-accelerate 1.4s ease-in forwards, word-play-spin .35s linear 1.4s infinite;
+    }
+    @keyframes word-play-accelerate { to { transform: rotate(720deg); } }
+    @keyframes word-play-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .word-play:active { transform: none; }
+      .word-play[aria-busy=true] .word-play-icon { animation: none; }
+    }
     .history li .lib-word { font: 700 1.05rem var(--sentence-font); margin-inline-end: 6px; }
     .history li .meaning { color: var(--muted); }
     .history time { display: block; font-size: .78rem; color: var(--muted); }
@@ -159,74 +170,69 @@
   <main>
     <header>
       <h1>英语口语朗读</h1>
-      <p id="instructions">先听示范，再按空格朗读整段，读完再按空格结束（默认读完自动停止）；每读完一句就在后台评分。空格：录音 / 结束 / 重录；Enter：下一篇；1 / 2：重播声线 A / B；↑↓ 选词，P 播放，R 跟读。</p>
-      <p class="mock-banner" id="mock-banner" hidden>自测模式（?mock=1）：出题、语音、评分全部使用本地假数据，不需要密钥和本地服务。</p>
-      <form id="settings" class="settings" autocomplete="off">
-        <div class="field-row">
-          <label for="deepseek-key">DeepSeek API 密钥</label>
-          <input id="deepseek-key" type="password" autocomplete="off" spellcheck="false">
-          <label for="score-key">评分 API 密钥</label>
-          <input id="score-key" type="password" autocomplete="off" spellcheck="false">
-          <button class="primary" id="start" type="submit">开始练习</button>
-        </div>
-        <details id="more-settings">
-          <summary>更多设置</summary>
-          <div class="field-row">
-            <label for="score-base">评分接口 Base URL</label>
-            <input id="score-base" type="url" spellcheck="false">
-            <label for="score-model">模型</label>
-            <input id="score-model" type="text" spellcheck="false">
-            <button class="next small" id="score-reset" type="button">恢复默认（百炼 Qwen-Omni）</button>
-          </div>
-          <div class="field-row">
-            <label for="target-count">每篇目标词数</label>
-            <input id="target-count" type="number" min="3" max="8" step="1" value="5">
-            <label class="check-label"><input type="checkbox" id="auto-stop" checked> 读完自动停止</label>
-            <label class="check-label"><input type="checkbox" id="remember"> 记住密钥（写入本机浏览器）</label>
-          </div>
-          <div class="wordlist-tools">
-            <span id="wordlist-info"></span>
-            <button class="next small" id="wordlist-import" type="button">导入词库 JSON</button>
-            <button class="next small" id="wordlist-reset" type="button">恢复内置词库</button>
-            <input type="file" id="wordlist-file" accept=".json,application/json" hidden>
-          </div>
-        </details>
-        <p class="hint" id="key-hint">密钥默认只保留在当前页面；关闭或刷新后需要重新输入，勾选“记住密钥”才会写入本机浏览器。DeepSeek 密钥只发往 DeepSeek，评分密钥只发往评分接口。</p>
-        <p class="hint env-hint" id="env-hint" hidden></p>
-        <p class="hint error" id="settings-status" role="status"></p>
-      </form>
     </header>
 
     <div class="workspace">
-      <section class="exercise" aria-label="朗读练习">
-        <div class="player">
-          <button class="play" type="button" id="play-a" disabled>▶ 声线 A<kbd>1</kbd></button>
-          <button class="play" type="button" id="play-b" disabled>▶ 声线 B<kbd>2</kbd></button>
-          <span class="voice-name" id="voice-name"></span>
-          <span class="audio-status" id="audio-status" role="status"></span>
-        </div>
-        <div class="body">
-          <div class="topline">
-            <span class="state" id="state" data-state="idle">未开始</span>
-            <span class="total" id="total-score"></span>
+      <div>
+        <section class="exercise" aria-label="朗读练习">
+          <div class="player">
+            <button class="play" type="button" id="play-a" disabled>▶ 声线 A<kbd>1</kbd></button>
+            <button class="play" type="button" id="play-b" disabled>▶ 声线 B<kbd>2</kbd></button>
+            <span class="voice-name" id="voice-name"></span>
+            <span class="audio-status" id="audio-status" role="status"></span>
           </div>
-          <div class="passage" id="passage" lang="en"></div>
-          <p class="word-detail" id="word-detail" role="status"></p>
-          <div class="actions">
-            <button class="primary" type="button" id="record" disabled>开始录音<kbd>空格</kbd></button>
-            <button class="next" type="button" id="next" disabled>下一篇<kbd>Enter</kbd></button>
-            <span class="meter" aria-hidden="true"><span id="meter-fill"></span></span>
-            <label class="check-label slow"><input type="checkbox" id="slow"> 慢速示范</label>
+          <div class="body">
+            <div class="topline">
+              <span class="state" id="state" data-state="idle">未开始</span>
+              <span class="total" id="total-score"></span>
+            </div>
+            <section class="corrections" id="corrections" hidden aria-labelledby="corrections-title">
+              <h2 id="corrections-title">需要纠正的词</h2>
+              <p class="hint">↑↓ 选词，P 播放，R 跟读（检测到停顿自动结束，空格提前结束）。</p>
+              <ol id="correction-list"></ol>
+            </section>
+            <div class="passage" id="passage" lang="en"></div>
+            <p class="word-detail" id="word-detail" role="status"></p>
+            <div class="actions">
+              <button class="primary" type="button" id="record" disabled>开始录音<kbd>空格</kbd></button>
+              <button class="next" type="button" id="next" disabled>下一篇<kbd>Enter</kbd></button>
+              <span class="meter" aria-hidden="true"><span id="meter-fill"></span></span>
+              <label class="check-label slow"><input type="checkbox" id="slow"> 慢速示范</label>
+            </div>
+            <p class="status" id="status" role="status"></p>
+            <ol class="segments" id="segments" aria-label="分段评分"></ol>
           </div>
-          <p class="status" id="status" role="status"></p>
-          <ol class="segments" id="segments" aria-label="分段评分"></ol>
-          <section class="corrections" id="corrections" hidden aria-labelledby="corrections-title">
-            <h2 id="corrections-title">需要纠正的词</h2>
-            <p class="hint">↑↓ 选词，P 播放，R 跟读（检测到停顿自动结束，空格提前结束）。</p>
-            <ol id="correction-list"></ol>
-          </section>
+        </section>
+
+        <div class="practice-setup">
+          <p id="instructions">先听示范，再按空格朗读整段，读完再按空格结束（默认读完自动停止）；每读完一句就在后台评分。空格：录音 / 结束 / 重录；Enter：下一篇；1 / 2：重播声线 A / B；N：暂停 / 从头播放示范；↑↓ 选词，P 播放，R 跟读。</p>
+          <p class="mock-banner" id="mock-banner" hidden>自测模式（?mock=1）：出题、语音、评分全部使用本地假数据，不需要密钥和本地服务。</p>
+          <form id="settings" class="settings" autocomplete="off">
+            <div class="field-row">
+              <button class="primary" id="start" type="submit">开始练习</button>
+              <details id="more-settings">
+                <summary>设置</summary>
+                <div class="settings-panel">
+                  <div class="field-row">
+                    <label for="target-count">每篇目标词数</label>
+                    <input id="target-count" type="number" min="3" max="10" step="1" value="10">
+                    <label class="check-label"><input type="checkbox" id="auto-stop" checked> 读完自动停止</label>
+                    <label class="check-label"><input type="checkbox" id="auto-demo" checked> 生成后自动播放示范</label>
+                  </div>
+                  <div class="wordlist-tools">
+                    <span id="wordlist-info"></span>
+                    <button class="next small" id="wordlist-import" type="button">导入词库 JSON</button>
+                    <button class="next small" id="wordlist-reset" type="button" hidden>恢复内置词库</button>
+                    <input type="file" id="wordlist-file" accept=".json,application/json" hidden>
+                  </div>
+                  <button class="next small" id="save-settings" type="submit" hidden>保存设置</button>
+                </div>
+              </details>
+            </div>
+            <p class="hint error" id="settings-status" role="status"></p>
+          </form>
         </div>
-      </section>
+      </div>
 
       <aside class="history" aria-labelledby="weak-title">
         <div class="stats" aria-label="朗读统计">
@@ -239,14 +245,6 @@
             <span class="stat-label">最近 5 篇</span>
             <strong class="stat-value" id="recent-score">—</strong>
             <small class="stat-detail" id="recent-detail">只计每篇第一次录音</small>
-          </div>
-          <div class="coverage">
-            <div class="coverage-heading">
-              <span class="stat-label">题库覆盖</span>
-              <strong class="coverage-value" id="coverage-value">0%</strong>
-            </div>
-            <progress class="coverage-track" id="coverage-track" aria-label="本轮题库覆盖" value="0"></progress>
-            <small class="stat-detail" id="coverage-detail"></small>
           </div>
         </div>
         <div class="weak-head">
@@ -273,11 +271,12 @@
     const DEFAULT_DEEPSEEK_MODEL = 'deepseek-flash';
     const DEFAULT_SCORER = { baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen3.8-omni-flash' };
     const MAX_ATTEMPTS = 50;
+    const DEFAULT_TARGET_COUNT = 10;
     const RATE = 16000;
     const FRAME = RATE / 50; // 20 ms
     const MAX_RECORD_SECONDS = 180;
     const STORE = {
-      usage: 'english-spoken-usage-v1', review: 'english-spoken-review-v1', voices: 'english-spoken-voices-v1',
+      review: 'english-spoken-review-v1', voices: 'english-spoken-voices-v1',
       stats: 'english-spoken-stats-v1', weak: 'english-spoken-weak-v1', settings: 'english-spoken-settings-v1',
       keys: 'english-spoken-keys-v1', words: 'english-spoken-wordlist-v1'
     };
@@ -290,17 +289,15 @@
     const STATE_LABELS = { idle: '未开始', preparing: '准备中', demo: '播放示范', ready: '待录音', recording: '录音中', scoring: '评分中', scored: '已评分' };
     const $ = selector => document.querySelector(selector);
     const el = {
-      settings: $('#settings'), deepseekKey: $('#deepseek-key'), scoreKey: $('#score-key'), start: $('#start'),
-      scoreBase: $('#score-base'), scoreModel: $('#score-model'), scoreReset: $('#score-reset'),
-      targetCount: $('#target-count'), autoStop: $('#auto-stop'), remember: $('#remember'),
-      settingsStatus: $('#settings-status'), envHint: $('#env-hint'), wordlistInfo: $('#wordlist-info'),
+      settings: $('#settings'), start: $('#start'), saveSettings: $('#save-settings'), instructions: $('#instructions'),
+      targetCount: $('#target-count'), autoStop: $('#auto-stop'), autoDemo: $('#auto-demo'),
+      settingsStatus: $('#settings-status'), wordlistInfo: $('#wordlist-info'),
       wordlistImport: $('#wordlist-import'), wordlistReset: $('#wordlist-reset'), wordlistFile: $('#wordlist-file'),
       playA: $('#play-a'), playB: $('#play-b'), voiceName: $('#voice-name'), audioStatus: $('#audio-status'),
       state: $('#state'), total: $('#total-score'), passage: $('#passage'), wordDetail: $('#word-detail'),
       record: $('#record'), next: $('#next'), meter: $('#meter-fill'), slow: $('#slow'), status: $('#status'),
       segments: $('#segments'), corrections: $('#corrections'), correctionList: $('#correction-list'),
       overall: $('#overall-score'), overallDetail: $('#overall-detail'), recent: $('#recent-score'), recentDetail: $('#recent-detail'),
-      coverageTrack: $('#coverage-track'), coverageValue: $('#coverage-value'), coverageDetail: $('#coverage-detail'),
       weakList: $('#weak-list'), emptyWeak: $('#empty-weak'), clearWeak: $('#clear-weak'), storageStatus: $('#storage-status')
     };
     const timeFormat = new Intl.DateTimeFormat('zh-CN', {
@@ -388,6 +385,7 @@
       return saved ? normalizeWordList(saved).words ?? null : null;
     })();
     const vocabulary = customWords ?? builtinWords;
+    const maxTargetCount = Math.min(DEFAULT_TARGET_COUNT, vocabulary.length);
     const meanings = new Map(vocabulary.map(({ en, zh }) => [en, zh]));
     const pluralMeanings = new Map();
     for (const [word, meaning] of meanings) {
@@ -461,7 +459,7 @@
     const MARKER = /\[([A-Za-z]+)\]/g;
     const SENTENCE_CHARS = /^[A-Za-z0-9 ,;:'.?!-]+$/;
     const generationPrompt = count => `Write a short, natural, everyday English passage for read-aloud pronunciation practice: 3 or 4 sentences, 35-70 words in total, each sentence 6-20 words.
-Choose exactly ${count} different entries from the word list. Use as many entries from "preferred" as you can while keeping the passage natural. Use "backup" when you need more suitable words. Each entry has an English word (en) and a sense hint (zh).
+Choose exactly ${count} different entries from the word list. Use the supplied entries while keeping the passage natural. Each entry has an English word (en) and a sense hint (zh).
 Every entry marked "required": true must be one of the ${count} chosen words; never omit or replace a required entry.
 Mark exactly one occurrence of each chosen word with square brackets. Each marked word must be its exact listed form or its ordinary noun plural. Capitalize a marked word only when it begins a sentence.
 Use only plain ASCII letters, digits, spaces and the punctuation , ; : ' - inside a sentence, and end every sentence with exactly one period, question mark or exclamation mark. Never use abbreviations (such as Mr or Dr), decimal numbers, quotation marks, or other brackets.
@@ -577,21 +575,15 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       // Small imported lists cannot always honour the ten-passage window; fall back to any non-required word.
       if (required.length + eligible.length < count + 4) eligible = vocabulary.filter(word => !requiredSet.has(word.en));
       if (required.length + eligible.length < count) throw new AppError(`词库中可用的词不足 ${count} 个。`, false);
-      const lowest = eligible.reduce((low, word) => Math.min(low, usageCounts.get(word.en) ?? 0), Infinity);
-      const fewestUses = eligible.filter(word => (usageCounts.get(word.en) ?? 0) === lowest);
-      const otherWords = eligible.filter(word => (usageCounts.get(word.en) ?? 0) > lowest);
       const listSize = Math.max(18, count * 3);
       let reason = '模型没有给出合格的短文。';
       for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
         if (attempt) await delay(Math.min(800 * 2 ** (attempt - 1), 8000), signal);
         signal.throwIfAborted();
-        const preferred = [...required, ...sample(fewestUses, listSize - required.length)];
-        const backup = sample(otherWords, otherWords.length)
-          .sort((a, b) => (usageCounts.get(a.en) ?? 0) - (usageCounts.get(b.en) ?? 0))
-          .slice(0, Math.max(0, listSize - preferred.length));
-        const candidates = new Set([...preferred, ...backup].map(word => word.en));
+        const preferred = [...required, ...sample(eligible, listSize - required.length)];
+        const candidates = new Set(preferred.map(word => word.en));
         try {
-          const text = await requestPassage({ preferred, backup }, count, signal);
+          const text = await requestPassage({ preferred }, count, signal);
           const passage = validatePassage(parseModelJson(text), candidates, count);
           if (passage && requiredWords.every(word => passage.words.includes(word))) return passage;
           reason = passage ? '模型没有包含必须复习的单词。' : '模型没有给出合格的短文。';
@@ -689,7 +681,7 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
     }
 
     // ===== App state =====
-    let config = { deepseekModel: DEFAULT_DEEPSEEK_MODEL, baseUrl: DEFAULT_SCORER.baseUrl, model: DEFAULT_SCORER.model, targetCount: 5, autoStop: true, remember: false };
+    let config = { deepseekModel: DEFAULT_DEEPSEEK_MODEL, baseUrl: DEFAULT_SCORER.baseUrl, model: DEFAULT_SCORER.model, targetCount: maxTargetCount, autoStop: true, autoDemo: true };
     const keys = { deepseek: '', score: '' };
     let started = false;
     let state = 'idle';
@@ -705,11 +697,10 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
     const recentPassages = [];
     const seenWords = new Set();
     const reviewSchedule = new Map();
-    const usageCounts = new Map();
     let stats = { count: 0, sum: 0, recent: [] };
     let weakLibrary = [];
 
-    // ===== Review, usage, coverage, stats (ported) =====
+    // ===== Review and stats =====
     function scheduleReview(word, due) {
       reviewSchedule.delete(word);
       const perSlot = Math.max(1, Math.min(4, config.targetCount - 1));
@@ -721,7 +712,7 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       const saved = loadJson(STORE.review, '无法读取本地复习进度。');
       if (!saved || !Number.isInteger(saved.passageNumber) || saved.passageNumber < 0 ||
           !Array.isArray(saved.reviews) || !Array.isArray(saved.recentPassages) || saved.recentPassages.length > 10) return;
-      if (saved.recentPassages.some(words => !Array.isArray(words) || words.length < 1 || words.length > 8)) return;
+      if (saved.recentPassages.some(words => !Array.isArray(words) || words.length < 1 || words.length > DEFAULT_TARGET_COUNT)) return;
       passageNumber = saved.passageNumber;
       for (const words of saved.recentPassages) recentPassages.push(words.filter(word => meanings.has(word)));
       for (const words of recentPassages) for (const word of words) seenWords.add(word);
@@ -734,28 +725,6 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       saveJson(STORE.review, {
         passageNumber, recentPassages, reviews: [...reviewSchedule].map(([word, due]) => ({ word, due }))
       }, '无法保存复习进度，新的复习安排仅在本次打开时保留。');
-    }
-    function loadUsage() {
-      const saved = loadJson(STORE.usage, '无法读取本地题库覆盖进度。');
-      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
-      for (const [word, count] of Object.entries(saved)) {
-        if (meanings.has(word) && Number.isSafeInteger(count) && count > 0) usageCounts.set(word, count);
-      }
-    }
-    function renderCoverage() {
-      const counts = vocabulary.map(({ en }) => usageCounts.get(en) ?? 0);
-      const completedRounds = Math.min(...counts);
-      const coveredThisRound = counts.filter(count => count > completedRounds).length;
-      const total = counts.length;
-      el.coverageTrack.max = total;
-      el.coverageTrack.value = coveredThisRound;
-      el.coverageValue.textContent = (completedRounds + coveredThisRound / total).toLocaleString('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
-      el.coverageDetail.textContent = `第 ${completedRounds + 1} 轮 · ${coveredThisRound} / ${total} 词`;
-    }
-    function recordUsage(words) {
-      for (const word of words) usageCounts.set(word, (usageCounts.get(word) ?? 0) + 1);
-      saveJson(STORE.usage, Object.fromEntries(usageCounts), '无法保存题库覆盖进度，新的记录仅在本次打开时保留。');
-      renderCoverage();
     }
     function loadStats() {
       const saved = loadJson(STORE.stats, '无法读取本地平均分。');
@@ -783,6 +752,7 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       if (!Array.isArray(saved)) return;
       weakLibrary = saved.filter(item => item && typeof item.key === 'string' && typeof item.word === 'string' &&
         Number.isInteger(item.score) && typeof item.issue === 'string' && typeof item.time === 'number' &&
+        (item.score !== 0 || item.issue !== '未读') && item.issue !== '漏读' && !item.issue.startsWith('漏读 · ') &&
         Number.isFinite(new Date(item.time).getTime())).slice(0, 500);
     }
     function saveWeakEntries(entries) {
@@ -803,10 +773,15 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
         const li = document.createElement('li');
         const play = document.createElement('button');
         play.type = 'button';
-        play.className = 'next small';
-        play.textContent = '▶';
+        play.className = 'next small word-play';
         play.title = '播放读音';
-        play.addEventListener('click', () => playWord(item.key, item.word, 'A'));
+        play.setAttribute('aria-label', `播放 ${item.word} 的读音`);
+        const icon = document.createElement('span');
+        icon.className = 'word-play-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '▶';
+        play.append(icon);
+        play.addEventListener('click', () => playWord(item.key, item.word, 'A', play));
         const word = document.createElement('span');
         word.className = 'lib-word';
         word.lang = 'en';
@@ -896,11 +871,15 @@ Use the supplied word list, not the example words, and choose exactly ${count} w
       const yellow = sorted.filter(entry => colorOf(entry.score) === 'mid');
       return [...red, ...yellow.slice(0, Math.max(0, 5 - red.length))];
     }
+    function isMissedWord(word) {
+      return word.state === 'missed' || word.heard?.trim() === '';
+    }
     function weakEntries(p, merged) {
-      return weakWords(p.tokens.filter(token => token.scorable && merged.words[token.i]?.score != null).map(token => ({
-        key: token.key, word: surfaceOf(token), score: merged.words[token.i].score, issue: merged.words[token.i].issue || '',
-        note: misreadNote(token, merged.words[token.i].heard)
-      })));
+      return weakWords(p.tokens.flatMap(token => {
+        const word = merged.words[token.i];
+        if (!token.scorable || word?.score == null || isMissedWord(word)) return [];
+        return [{ key: token.key, word: surfaceOf(token), score: word.score, issue: word.issue || '', note: misreadNote(token, word.heard) }];
+      }));
     }
 
     // ===== Score validation (strict, mutsumi style) =====
@@ -1402,8 +1381,7 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
         const word = merged?.words[token.i];
         if (!word) continue;
         if (word.score != null) {
-          span.classList.add(colorOf(word.score), 'scored');
-          if (word.state === 'missed') span.classList.add('missed');
+          span.classList.add(isMissedWord(word) ? 'missed' : colorOf(word.score), 'scored');
           span.title = [`${word.score} 分`, misreadNote(token, word.heard), word.issue, token.target ? meaningFor(token.target) : ''].filter(Boolean).join(' · ');
         } else {
           span.classList.add(word.state);
@@ -1548,20 +1526,30 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
     const player = new Audio();
     let playToken = 0;
     let playDone = null;
+    let voicePlaying = false;
+    let lastVoice = 'A';
     let wordUrl = null;
+    let loadingWordButton = null;
+    function clearWordLoading() {
+      loadingWordButton?.removeAttribute('aria-busy');
+      loadingWordButton = null;
+    }
     function stopPlayback() {
       playToken++;
+      voicePlaying = false;
+      clearWordLoading();
       player.pause();
       const done = playDone;
-      playDone = null;
       done?.();
       markPlaying(-1);
     }
     function playUrl(url) {
       return new Promise(resolve => {
         const finish = () => {
-          player.onended = player.onerror = null;
-          if (playDone === finish) playDone = null;
+          if (playDone === finish) {
+            player.onended = player.onerror = null;
+            playDone = null;
+          }
           resolve();
         };
         playDone = finish;
@@ -1570,7 +1558,7 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
         player.src = url;
         player.playbackRate = el.slow.checked ? 0.75 : 1;
         player.play().catch(error => {
-          if (error.name !== 'AbortError') el.audioStatus.textContent = '浏览器没有允许播放，请按 1 或点击“声线 A”。';
+          if (playDone === finish && error.name !== 'AbortError') el.audioStatus.textContent = '浏览器没有允许播放，请按 N 或点击“声线 A”。';
           finish();
         });
       });
@@ -1583,6 +1571,8 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
       if (!p || state === 'recording' || state === 'preparing' || wordRec) return;
       stopPlayback();
       const token = playToken;
+      voicePlaying = true;
+      lastVoice = role;
       if (demo) setState('demo');
       let failed = false;
       for (const k of onlyK == null ? p.sentences.map((_, index) => index) : [onlyK]) {
@@ -1606,18 +1596,27 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
         await playUrl(url);
         if (token !== playToken) return;
       }
+      voicePlaying = false;
       markPlaying(-1);
       if (!failed) el.audioStatus.textContent = state === 'demo' || state === 'ready' ? '朗读结束，按空格开始录音。' : '朗读结束。';
       if (state === 'demo') setState('ready');
+    }
+    function toggleDemoPlayback() {
+      if (!voicePlaying) return playVoice(lastVoice);
+      stopPlayback();
+      if (state === 'demo') setState('ready');
+      el.audioStatus.textContent = '示范已暂停，按 N 从头播放。';
     }
     // Word audio: cached per key + voice, generated ahead of time from segment results.
     const wordAudio = new Map();
     function wordSpeech(key, text, voice) {
       const id = `${key}|${voice}`;
       if (!wordAudio.has(id)) {
-        const promise = ttsQueue(() => synthesizeSpeech(text, voice), true);
-        wordAudio.set(id, promise);
-        promise.catch(() => { if (wordAudio.get(id) === promise) wordAudio.delete(id); });
+        const entry = { promise: ttsQueue(() => synthesizeSpeech(text, voice), true), ready: false };
+        wordAudio.set(id, entry);
+        entry.promise.then(() => { entry.ready = true; }, () => {
+          if (wordAudio.get(id) === entry) wordAudio.delete(id);
+        });
         if (wordAudio.size > 300) wordAudio.delete(wordAudio.keys().next().value);
       }
       return wordAudio.get(id);
@@ -1625,27 +1624,38 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
     function wordVoice(role) {
       return passage?.voices[role] ?? VOICES[role][0][0];
     }
-    async function playWord(key, text, role) {
+    async function playWord(key, text, role, button) {
       if (state === 'recording' || wordRec) return;
       stopPlayback();
       const token = playToken;
-      el.audioStatus.textContent = '正在准备单词读音…';
       try {
-        const blob = await wordSpeech(key, text, wordVoice(role));
+        const audio = wordSpeech(key, text, wordVoice(role));
+        if (!audio.ready) {
+          el.audioStatus.textContent = '正在准备单词读音…';
+          if (button) {
+            loadingWordButton = button;
+            button.setAttribute('aria-busy', 'true');
+          }
+        }
+        const blob = await audio.promise;
         if (token !== playToken) return;
+        clearWordLoading();
         if (wordUrl) URL.revokeObjectURL(wordUrl);
         wordUrl = URL.createObjectURL(blob);
         el.audioStatus.textContent = `正在朗读 ${text}（声线 ${role}）…`;
         await playUrl(wordUrl);
         if (token === playToken) el.audioStatus.textContent = '';
       } catch (error) {
-        if (token === playToken) el.audioStatus.textContent = speechErrorMessage(error);
+        if (token === playToken) {
+          clearWordLoading();
+          el.audioStatus.textContent = speechErrorMessage(error);
+        }
       }
     }
     function presynthTargets(p, job) {
       for (const token of p.tokens) {
         if (token.target && token.s >= job.firstSentence && token.s <= job.lastSentence) {
-          wordSpeech(token.key, surfaceOf(token), p.voices.A).catch(() => {});
+          wordSpeech(token.key, surfaceOf(token), p.voices.A);
         }
       }
     }
@@ -1653,7 +1663,7 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
       const entries = [...job.result.scores].map(([i, value]) => ({ token: p.tokens[i], score: value.score }));
       const red = entries.filter(entry => colorOf(entry.score) === 'bad');
       const yellow = entries.filter(entry => colorOf(entry.score) === 'mid').sort((a, b) => a.score - b.score).slice(0, 3);
-      for (const { token } of [...red, ...yellow]) wordSpeech(token.key, surfaceOf(token), p.voices.A).catch(() => {});
+      for (const { token } of [...red, ...yellow]) wordSpeech(token.key, surfaceOf(token), p.voices.A);
     }
 
     // ===== Passage lifecycle and prefetch (ported) =====
@@ -1758,14 +1768,18 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
         for (const words of recentPassages) for (const word of words) seenWords.add(word);
         saveReview();
         passage = p;
+        lastVoice = 'A';
         passageCtl = new AbortController();
         p.urls = { A: p.audio.A.map(blob => blob ? URL.createObjectURL(blob) : null), B: p.audio.B.map(blob => blob ? URL.createObjectURL(blob) : null) };
         renderPassage(p);
+        el.instructions.hidden = true;
+        el.start.hidden = true;
+        el.saveSettings.hidden = false;
         setStatus(p.audioError, Boolean(p.audioError));
         loading = false;
         setState('ready');
         startPrefetch();
-        if (p.urls.A.some(Boolean)) playVoice('A', null, true);
+        if (config.autoDemo && p.urls.A.some(Boolean)) playVoice('A', null, true);
       } catch (error) {
         if (!foreground?.signal.aborted) setStatus(error.message, true);
         if (!passage) setState('idle');
@@ -1901,18 +1915,15 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
       if (!a.first || passage.firstDone) return;
       passage.firstDone = true;
       recordStats(a.merged.total);
-      const good = [];
       for (const token of passage.tokens) {
         if (!token.target) continue;
         if (a.merged.words[token.i].score > 80) {
-          good.push(token.target);
           reviewSchedule.delete(token.target);
         } else {
           scheduleReview(token.target, passage.number + 4);
         }
       }
       saveReview();
-      if (good.length) recordUsage(good);
     }
 
     // ===== Single-word practice =====
@@ -1986,29 +1997,20 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
       return null;
     }
     function loadSettings() {
+      removeStored(STORE.keys);
       const saved = loadJson(STORE.settings, '无法读取本地设置。');
       if (saved && typeof saved === 'object') {
-        if (typeof saved.baseUrl === 'string' && normalizeBaseUrl(saved.baseUrl)) config.baseUrl = normalizeBaseUrl(saved.baseUrl);
-        if (typeof saved.model === 'string' && saved.model.trim()) config.model = saved.model.trim().slice(0, 100);
-        if (Number.isInteger(saved.targetCount) && saved.targetCount >= 3 && saved.targetCount <= 8) config.targetCount = saved.targetCount;
+        if (Number.isInteger(saved.targetCount) && saved.targetCount >= 3 && saved.targetCount <= DEFAULT_TARGET_COUNT) config.targetCount = Math.min(saved.targetCount, maxTargetCount);
         if (typeof saved.autoStop === 'boolean') config.autoStop = saved.autoStop;
-        if (typeof saved.remember === 'boolean') config.remember = saved.remember;
-      }
-      if (config.remember) {
-        const savedKeys = loadJson(STORE.keys, '无法读取已记住的密钥。');
-        if (typeof savedKeys?.deepseek === 'string') keys.deepseek = savedKeys.deepseek;
-        if (typeof savedKeys?.score === 'string') keys.score = savedKeys.score;
+        if (typeof saved.autoDemo === 'boolean') config.autoDemo = saved.autoDemo;
       }
       fillSettings();
     }
     function fillSettings() {
-      el.scoreBase.value = config.baseUrl;
-      el.scoreModel.value = config.model;
+      el.targetCount.max = maxTargetCount;
       el.targetCount.value = config.targetCount;
       el.autoStop.checked = config.autoStop;
-      el.remember.checked = config.remember;
-      el.deepseekKey.placeholder = keys.deepseek ? '已设置，可输入新密钥' : '';
-      el.scoreKey.placeholder = keys.score ? '已设置，可输入新密钥' : '';
+      el.autoDemo.checked = config.autoDemo;
     }
     async function loadEnvConfig() {
       if (MOCK || !/^https?:$/.test(location.protocol)) return;
@@ -2017,47 +2019,30 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
         if (!response.ok) return;
         const data = await response.json();
         const text = value => typeof value === 'string' ? value.trim() : '';
-        const loaded = [];
-        if (text(data.deepseekKey) && !keys.deepseek) { keys.deepseek = text(data.deepseekKey); loaded.push('DeepSeek'); }
-        if (text(data.scoreKey) && !keys.score) { keys.score = text(data.scoreKey); loaded.push('评分'); }
+        keys.deepseek = text(data.deepseekKey);
+        keys.score = text(data.scoreKey);
         if (text(data.deepseekModel)) config.deepseekModel = text(data.deepseekModel);
         if (normalizeBaseUrl(text(data.scoreBaseUrl))) config.baseUrl = normalizeBaseUrl(text(data.scoreBaseUrl));
         if (text(data.scoreModel)) config.model = text(data.scoreModel);
-        fillSettings();
-        if (loaded.length) {
-          el.envHint.textContent = `已从 .env 读取${loaded.join('、')}密钥（不在页面显示）；在上面输入新密钥会覆盖。`;
-          el.envHint.hidden = false;
-        }
       } catch {
-        // Older server or no server: keys can still be typed in the page.
+        // Starting practice will explain that the local .env configuration is required.
       }
     }
     function applySettings(event) {
       event.preventDefault();
       el.settingsStatus.textContent = '';
-      const typedDeepseek = el.deepseekKey.value.trim();
-      const typedScore = el.scoreKey.value.trim();
-      const baseUrl = normalizeBaseUrl(el.scoreBase.value);
-      const model = el.scoreModel.value.trim();
       const count = Number(el.targetCount.value);
-      if (!baseUrl) { el.settingsStatus.textContent = '评分接口 Base URL 无效：需要 https:// 地址（或本机 http://127.0.0.1）。'; return; }
-      if (!model) { el.settingsStatus.textContent = '请填写评分模型名。'; return; }
-      if (!Number.isInteger(count) || count < 3 || count > 8) { el.settingsStatus.textContent = '每篇目标词数需要是 3–8 的整数。'; return; }
-      const nextKeys = { deepseek: typedDeepseek || keys.deepseek, score: typedScore || keys.score };
-      if (!MOCK && (!nextKeys.deepseek || !nextKeys.score)) {
-        el.settingsStatus.textContent = '请填写 DeepSeek 密钥和评分密钥（或写在 .env 里）。';
+      if (!Number.isInteger(count) || count < 3 || count > maxTargetCount) { el.settingsStatus.textContent = `每篇目标词数需要是 3–${maxTargetCount} 的整数。`; return; }
+      if (!MOCK && (!keys.deepseek || !keys.score)) {
+        el.settingsStatus.textContent = '请先在 .env 中配置 DeepSeek 密钥和评分密钥，然后重启服务。';
         return;
       }
-      const regenerate = count !== config.targetCount || nextKeys.deepseek !== keys.deepseek;
-      Object.assign(keys, nextKeys);
-      Object.assign(config, { baseUrl, model, targetCount: count, autoStop: el.autoStop.checked, remember: el.remember.checked });
-      el.deepseekKey.value = '';
-      el.scoreKey.value = '';
-      saveJson(STORE.settings, { baseUrl, model, targetCount: count, autoStop: config.autoStop, remember: config.remember }, '无法保存设置。');
-      if (config.remember) saveJson(STORE.keys, keys, '无法保存密钥。');
-      else removeStored(STORE.keys);
+      const regenerate = count !== config.targetCount;
+      const preferences = { targetCount: count, autoStop: el.autoStop.checked, autoDemo: el.autoDemo.checked };
+      Object.assign(config, preferences);
+      saveJson(STORE.settings, preferences, '无法保存设置。');
+      removeStored(STORE.keys);
       fillSettings();
-      el.start.textContent = '保存设置';
       const firstStart = !started;
       started = true;
       if (!passage && !loading) {
@@ -2070,10 +2055,6 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
       renderControls();
     }
     el.settings.addEventListener('submit', applySettings);
-    el.scoreReset.addEventListener('click', () => {
-      el.scoreBase.value = DEFAULT_SCORER.baseUrl;
-      el.scoreModel.value = DEFAULT_SCORER.model;
-    });
     el.wordlistImport.addEventListener('click', () => el.wordlistFile.click());
     el.wordlistFile.addEventListener('change', async () => {
       const file = el.wordlistFile.files[0];
@@ -2119,10 +2100,12 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
         return;
       }
       const run = action => { event.preventDefault(); if (!event.repeat) action(); };
+      if (el.settings.contains(event.target) && [' ', 'Spacebar', 'Enter'].includes(key)) return;
       if (key === ' ' || key === 'Spacebar') run(onSpace);
       else if (key === 'Enter') run(nextPassage);
       else if (key === '1') run(() => playVoice('A'));
       else if (key === '2') run(() => playVoice('B'));
+      else if (key === 'n') run(toggleDemoPlayback);
       else if ((key === 'ArrowDown' || key === 'ArrowUp') && !el.corrections.hidden && el.correctionList.children.length) {
         event.preventDefault();
         moveSelection(key === 'ArrowDown' ? 1 : -1);
@@ -2136,7 +2119,7 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
     });
     // Space on a focused button would otherwise click it on keyup.
     document.addEventListener('keyup', event => {
-      if (event.key === ' ' && event.target instanceof HTMLButtonElement) event.preventDefault();
+      if (event.key === ' ' && event.target instanceof HTMLButtonElement && !el.settings.contains(event.target)) event.preventDefault();
     });
 
     // ===== Init =====
@@ -2148,10 +2131,8 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
     loadVoiceDecks();
     loadStats();
     loadReview();
-    loadUsage();
     loadWeakLibrary();
     renderStats();
-    renderCoverage();
     renderWeakLibrary();
     renderControls();
     const envReady = loadEnvConfig();
@@ -2176,13 +2157,13 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
       return {
         played: 0,
         requests: { tts: 0, score: 0, word: 0 },
-        async generate({ preferred, backup }, count, signal) {
+        async generate({ preferred }, count, signal) {
           await wait(120, signal);
-          const pool = [...preferred.filter(word => word.required), ...preferred.filter(word => !word.required), ...backup].map(word => word.en);
+          const pool = [...preferred.filter(word => word.required), ...preferred.filter(word => !word.required)].map(word => word.en);
           const words = [...new Set(pool)].slice(0, count);
           const groups = [[], [], [], []];
           words.forEach((word, i) => groups[Math.floor(i * 4 / words.length)].push(word));
-          const sentences = groups.map((group, k) => `${openers[k]} ${group.length ? group.map(word => `the [${word}]`).join(' and ') : 'many simple things'} with a few close friends at home.`);
+          const sentences = groups.map((group, k) => `${openers[k]} ${group.length ? group.map(word => `the [${word}]`).join(' and ') : 'many simple things'} with a few close friends.`);
           return '```json\n' + JSON.stringify({ sentences, words }) + '\n```';
         },
         async tts(text, voice, signal) {
@@ -2535,7 +2516,7 @@ Return only compact JSON: {"heard":"...","score":N,"issue":"..."}`;
         await waitFor(() => passage && passage.number === before + 1, 2000, 'next passage');
         const latency = performance.now() - t0;
         check('next passage instant from prefetch', latency < 150 && state === 'demo', `${latency.toFixed(0)} ms`);
-        check('coverage/stats rendered', el.coverageDetail.textContent.includes('轮') && el.overall.textContent !== '—', `${el.overall.textContent} ${el.coverageValue.textContent}`);
+        check('average score rendered', el.overall.textContent !== '—', el.overall.textContent);
         // Skip: Enter without recording
         await prefetch.promise;
         const skipped = passage.number;
