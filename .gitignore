@@ -37,3 +37,9 @@ stats*.json
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Speech audio cached by server.js
+cache/
+
+# speechocean762 benchmark downloads and results
+tools/speechocean-bench/data/
